@@ -1,0 +1,14 @@
+{
+    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+    "files.associations": {
+        "*.h": "cpp",
+        "*.cpp": "cpp",
+        "*.tcc": "cpp",
+        "vector": "cpp",
+        "memory": "cpp",
+        "*.txt": "plaintext"
+    },
+    "cmake.configureOnOpen": true,
+    "cmake.buildDirectory": "${workspaceFolder}/build",
+    "terminal.integrated.defaultProfile.linux": "bash"
+}
