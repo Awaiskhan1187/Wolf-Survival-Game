@@ -1,4 +1,4 @@
-// src/Game.h - COMPLETE VERSION
+// src/Game.h
 #ifndef GAME_H
 #define GAME_H
 

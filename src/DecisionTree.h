@@ -1,4 +1,4 @@
-// src/DecisionTree.h - COMPLETE VERSION
+// src/DecisionTree.h
 #ifndef DECISIONTREE_H
 #define DECISIONTREE_H
 

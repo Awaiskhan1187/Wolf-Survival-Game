@@ -1,4 +1,4 @@
-// src/DecisionTree.cpp - COMPLETE VERSION WITH PACK INTEGRATION
+
 #include "DecisionTree.h"
 #include <iostream>
 #include <algorithm>
@@ -298,9 +298,6 @@ bool DecisionTree::buildTree() {
         allNodes.push_back(extra);
     }
 
-    // ===================== NEW PACK MANAGEMENT NODES =====================
-    
-    // Node 31: Pack recruitment opportunity (connect this from somewhere!)
     DecisionNode* packNode = new DecisionNode(31,
         "You encounter a lone wolf. He looks hungry but strong.\n"
         "He approaches cautiously, ears lowered but tail wagging slowly.\n"
@@ -349,8 +346,6 @@ bool DecisionTree::buildTree() {
         {StatEffect(STAT_REPUTATION, 5)},
         35  // Connect to next scenario
     ));
-    
-    // Node 34: Pack growing (multiple scenarios can lead here)
     DecisionNode* node34 = new DecisionNode(34,
         "With Koda by your side, hunting becomes easier and safer.\n"
         "Together, you've established a small territory. Other wolves\n"
@@ -393,9 +388,6 @@ bool DecisionTree::buildTree() {
         39
     ));
     
-    // ===================== CONNECT NEW NODES TO EXISTING TREE =====================
-    
-    // Build the tree structure (ORIGINAL CONNECTIONS)
     addNode(root, node2, true);
     addNode(root, node3, false);
     
@@ -426,13 +418,7 @@ bool DecisionTree::buildTree() {
     addNode(node10, ending1, true); // Alpha
     addNode(node10, ending2, false); // Lone
     
-    // ===================== CONNECT NEW PACK NODES =====================
-    
-    // Connect intermediate nodes to pack opportunities
-    // Several paths can lead to pack recruitment
-    
-    // Connect some intermediate nodes to packNode (31)
-    // For example, node 21 (first intermediate) can lead to pack recruitment
+
     if (DecisionNode* node21 = findNodeById(21)) {
         // Add a pack-related choice to node21
         node21->choices.push_back(Choice(
@@ -444,7 +430,6 @@ bool DecisionTree::buildTree() {
         ));
     }
     
-    // Connect node 25 to pack opportunities
     if (DecisionNode* node25 = findNodeById(25)) {
         node25->choices.push_back(Choice(
             "Investigate distant howls",
@@ -469,7 +454,7 @@ bool DecisionTree::buildTree() {
     addNode(node35, ending2, true);    // Lone path -> Lone ending
     addNode(node35, ending3, false);   // Lone failure -> Death ending
     
-    // ===================== STORE ALL NODES =====================
+
     
     // Store all nodes (ORIGINAL)
     allNodes.push_back(root);
@@ -573,7 +558,7 @@ void DecisionTree::printTree(DecisionNode* node, int depth) const {
     printTree(node->right, depth + 1);
 }
 
-// ===================== NEW HELPER METHODS =====================
+
 
 std::vector<DecisionNode*> DecisionTree::getAllEndings() const {
     std::vector<DecisionNode*> endings;

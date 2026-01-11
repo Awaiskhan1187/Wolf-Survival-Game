@@ -2,34 +2,9 @@
 #include "Inventory.h"
 #include <vector>
 
-// src/Inventory.cpp - FIXED VERSION
+// src/Inventory.cpp 
 #include "Inventory.h"
 #include <vector>
-
-
-
-
-
-
-
-
-// ... rest of the Inventory.cpp remains the same ...
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 Inventory::Inventory() : head(nullptr), itemCount(0) {}
 
