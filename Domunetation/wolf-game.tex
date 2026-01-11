@@ -1,0 +1,336 @@
+% WolfSurvivalDocumentation.tex
+% Comprehensive project documentation for "Wolf Survival Adventure" in LaTeX.
+% Generated: 2026-01-10
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{listings}
+
+\geometry{margin=1in}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=cyan,
+  pdftitle={Wolf Survival Adventure — Documentation},
+  pdfauthor={Project Team}
+}
+
+\title{Wolf Survival Adventure\\Comprehensive Documentation}
+\author{Project: Wolf Survival Adventure}
+\date{Generated on 2026-01-10}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+This document is a LaTeX-converted, consolidated project documentation for the
+``Wolf Survival Adventure'' C++ decision-tree survival game. It gathers the
+high-level README, architecture notes, API reference for core systems,
+usage and extension guidance, contribution guidelines, and a TODO roadmap into
+a single printable and portable PDF-friendly format.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\section{Overview}
+\subsection{What is this project?}
+"Wolf Survival Adventure" is a single-player decision-tree survival game written in modern C++.
+You play as a wolf surviving in a harsh winter wilderness. The game implements:
+\begin{itemize}
+  \item A branching narrative represented as an explicit decision tree.
+  \item Player state and persistent stats (health, hunger, energy, reputation).
+  \item An event system for scheduled and random events (weather, threats, opportunities).
+  \item A small inventory system.
+  \item A Dear ImGui immediate-mode GUI for interaction and display.
+\end{itemize}
+
+\subsection{Main goals}
+\begin{itemize}
+  \item Provide a compact, testable framework for branching narratives.
+  \item Demonstrate data structures and systems integration (queue/priority queue, linked list, vector-based choices).
+  \item Offer a prototyping UI with Dear ImGui for quick iteration.
+\end{itemize}
+
+\section{Features}
+\begin{itemize}
+  \item Hard-coded decision tree with 20+ nodes and multiple distinct endings.
+  \item Event system: priority queue for critical events, weighted random events for normal occurrences.
+  \item Inventory implemented as a singly-linked list of item nodes.
+  \item Undo history (bounded), day progression and stat decay/update each day.
+  \item ImGui-based UI with screens for Main Menu, Playing, and Game Over.
+\end{itemize}
+
+\section{Quick build \& run}
+Dependencies:
+\begin{itemize}
+  \item C++17 (or later) compiler (g++, clang++, MSVC).
+  \item SDL2.
+  \item Dear ImGui plus the SDL + chosen renderer backend.
+\end{itemize}
+
+Minimal example command line (adjust include/library paths to match your environment):
+\begin{lstlisting}[basicstyle=\ttfamily\small]
+g++ -std=c++17 src/*.cpp -I/path/to/imgui -I/path/to/sdl2/include \
+    -L/path/to/sdl2/lib -lSDL2 -o wolf-game
+./wolf-game
+\end{lstlisting}
+
+Notes:
+\begin{itemize}
+  \item The provided \texttt{main.cpp} references absolute ImGui include paths like \verb|/home/dev/wolf-game/libs/imgui/...|.
+  \item Prefer creating a \texttt{CMakeLists.txt} to centralize include paths and linkage.
+\end{itemize}
+
+\section{Controls \& Gameplay}
+\subsection{Main Menu}
+\begin{itemize}
+  \item NEW GAME --- start a fresh run.
+  \item CONTINUE --- placeholder/disabled in current implementation.
+  \item QUIT --- exit the application.
+\end{itemize}
+
+\subsection{In-Game}
+\begin{itemize}
+  \item Click choice buttons to progress the narrative.
+  \item STATS / INVENTORY buttons open detailed popups.
+  \item Use items to adjust hunger/health/energy.
+  \item UNDO --- reverts to a previous saved state (bounded history).
+  \item Days advance upon selecting choices; random events may trigger between days.
+\end{itemize}
+
+\subsection{Endings}
+Endings are determined by choices, player stats at day cutoffs, and random events.
+Examples include: Alpha Wolf, Lone Wanderer, Tragic Death, Reunion, Sacrifice, and variations based on day count and reputation.
+
+\section{Project Structure (source-level)}
+A typical layout in \texttt{src/}:
+\begin{longtable}{p{0.30\linewidth} p{0.65\linewidth}}
+\toprule
+File & Responsibilities \\
+\midrule
+\texttt{main.cpp} & SDL / ImGui bootstrap, main loop, create Game instance. \\
+\texttt{Game.h} / \texttt{Game.cpp} & Main orchestration, rendering, game flow, UI components. \\
+\texttt{DecisionTree.h} / \texttt{DecisionTree.cpp} & DecisionNode/Choice definitions, tree construction, traversal. \\
+\texttt{EventSystem.h} / \texttt{EventSystem.cpp} & GameEvent struct, priority queue, generators, event handling. \\
+\texttt{Inventory.h} / \texttt{Inventory.cpp} & Linked-list inventory implementation and item operations. \\
+\texttt{Types.h} & Shared types: \texttt{WolfStats}, \texttt{StatEffect}, stat enums. \\
+\texttt{GameState.h} & Game state snapshot and history utilities. \\
+\bottomrule
+\end{longtable}
+
+\section{Architecture and Design}
+\subsection{High-level components}
+\begin{description}
+  \item[Game] Orchestrates the other systems and owns the UI.
+  \item[DecisionTree] Provides story structure and resolves choices into nodes.
+  \item[EventSystem] Manages queued critical events and weighted random events.
+  \item[Inventory] Linked-list store of items supporting add/use/remove and retrieval.
+  \item[Types] Global/shared types used across modules.
+\end{description}
+
+\subsection{Key data structures}
+\begin{itemize}
+  \item DecisionNode: \texttt{id, scenario, choices, left/right pointers, isEnding, endingText}.
+  \item Choice: \texttt{text, description, energyCost, effects (vector<StatEffect>), nextNodeId}.
+  \item GameEvent: \texttt{name, description, priority, effects, probability}.
+  \item InventoryItem: singly-linked node with name, description, type, effectValue, quantity.
+  \item WolfStats: (health, hunger, energy, reputation, day) with \texttt{update()} and \texttt{isAlive()} helpers.
+\end{itemize}
+
+\subsection{Flow of control}
+\begin{enumerate}
+  \item Initialization: decision tree built, event system seeded, start node selected.
+  \item UI displays current scenario and choices (filtered by energy).
+  \item When a player selects a choice: game state is saved, energy and effects applied, next node resolved, day increments, stats updated, random events processed.
+  \item Continue until an ending node or a game-over condition (death, starvation, surviving 30 days).
+\end{enumerate}
+
+\subsection{Design notes}
+\begin{itemize}
+  \item Decision tree content is currently hard-coded in \texttt{DecisionTree::buildTree()}. Consider data-driven loading (JSON/YAML) for easier content iteration.
+  \item \texttt{DecisionNode::left/right} are used for optional tree visualization. The real choice navigation uses \texttt{Choice::nextNodeId}.
+  \item Event probabilities are integer weights used for weighted selection.
+  \item Undo history stores deep copies of the inventory and stats; the underlying \texttt{GameStateHistory::push} uses a stack and has a trimming logic that should be reviewed.
+  \item Inventory's \texttt{itemCount} represents occupied slots; current \texttt{addItem} behaviour increments it on quantity changes — review if slot semantics should differ from count-of-quantities.
+\end{itemize}
+
+\section{API Reference (core classes)}
+This section summarizes the main public interfaces and their responsibilities.
+
+\subsection{DecisionTree}
+\begin{itemize}
+  \item \textbf{buildTree()} — constructs the in-memory story graph (currently hard-coded).
+  \item \textbf{getStartNode()} — returns the root node pointer.
+  \item \textbf{getAvailableChoices(node, stats)} — filters node choices by energy and returns available ones.
+  \item \textbf{makeChoice(fromNode, choice)} — resolves and returns the next node using \texttt{choice.nextNodeId}.
+  \item \textbf{printTree(node)} — debug helper to print structure to stdout.
+\end{itemize}
+
+\subsection{EventSystem}
+\begin{itemize}
+  \item \textbf{initialize()} — populates available events and clears the queue.
+  \item \textbf{addEvent(event)} — pushes an event to the priority queue.
+  \item \textbf{getNextEvent()} — pops next prioritized event or returns a \texttt{"No Event"} placeholder.
+  \item \textbf{getRandomEvent()} — weighted random selection from \texttt{allEvents}.
+  \item Generators: \textbf{generateWeatherEvent()}, \textbf{generateThreatEvent()}, \textbf{generateOpportunityEvent()}.
+\end{itemize}
+
+\subsection{Inventory}
+\begin{itemize}
+  \item \textbf{addItem(item)} — add or merge an item, respecting slot limit.
+  \item \textbf{useItem(name, effect)} — consume one quantity, return effect value by reference.
+  \item \textbf{removeItem(name)} — remove a slot entirely.
+  \item \textbf{getAllItems()} — returns a vector copy of items for UI.
+  \item \textbf{display()} — console dump for debugging.
+\end{itemize}
+
+\subsection{Game}
+\begin{itemize}
+  \item \textbf{initialize()} — sets starting items and initial log entries.
+  \item \textbf{update()} — non-rendering tick for event processing and game-over checks.
+  \item \textbf{render()} — draws current screen via ImGui (Main Menu / Playing / Game Over).
+  \item \textbf{startNewGame()} — reset and start fresh game.
+  \item \textbf{makeChoice(choiceIndex)} — apply choice (saves state, applies energy/effects, advances node/day, processes events).
+  \item \textbf{useItem(name)} — wrapper to apply item effect to stats and log events.
+  \item \textbf{undoLastAction()} — revert to previous saved state (if history allows).
+\end{itemize}
+
+\section{Usage \& Extension Guide}
+\subsection{Running}
+\begin{enumerate}
+  \item Install SDL2 and make Dear ImGui available to the build.
+  \item Fix include paths in \texttt{main.cpp} or use a build system (CMake) that sets include directories.
+  \item Build and run.
+\end{enumerate}
+
+\subsection{Add story nodes}
+Currently done programmatically in \texttt{DecisionTree::buildTree()}:
+\begin{enumerate}
+  \item Create \texttt{DecisionNode* nodeX = new DecisionNode(id, "scenario text");}
+  \item Append choices: \texttt{nodeX->choices.push\_back(Choice(..., nextNodeId));}
+  \item Connect to parent via \texttt{addNode(parent, nodeX, isLeft)} (left/right pointers are optional).
+  \item Add node pointer to \texttt{allNodes} vector for lifetime management.
+\end{enumerate}
+Recommendation: migrate nodes to a data file and implement a loader so content changes don't require recompilation.
+
+\subsection{Add events}
+\begin{itemize}
+  \item Edit \texttt{EventSystem::initialize()} to append new \texttt{GameEvent} objects.
+  \item To schedule an event immediately, call \texttt{eventSystem.addEvent(event)} from game logic.
+\end{itemize}
+
+\subsection{Inventory improvements}
+\begin{itemize}
+  \item Current item behavior uses substring checks (e.g., name contains "Meat") to decide type of effect. Prefer making item effects explicit (data-driven).
+  \item Consider replacing linked list with \texttt{std::vector} for simpler indexing and iteration if ordered slots matter.
+\end{itemize}
+
+\subsection{Extending systems}
+\begin{itemize}
+  \item Move story into JSON/YAML and implement a loader.
+  \item Replace raw owning pointers with \texttt{std::unique\_ptr} or store nodes in a container keyed by id.
+  \item Add condition-based events and scheduled events with triggers.
+  \item Add save/load serialization for \texttt{GameState}.
+\end{itemize}
+
+\section{Contributing}
+\subsection{Workflow}
+\begin{enumerate}
+  \item Fork the repo and create a branch (\texttt{feature/name}).
+  \item Implement features or fixes and run local builds.
+  \item Submit a pull request with a description and testing notes.
+\end{enumerate}
+
+\subsection{Coding style and guidelines}
+\begin{itemize}
+  \item Use C++17 idioms, RAII and prefer smart pointers for ownership.
+  \item Keep UI rendering code separated from pure game logic when possible.
+  \item Log unexpected errors to standard error.
+  \item Consistent naming: \texttt{camelCase} for variables/functions, \texttt{PascalCase} for types.
+\end{itemize}
+
+\subsection{Testing}
+\begin{itemize}
+  \item Add unit tests for DecisionTree traversal, Inventory operations, Event weighted-selection, and WolfStats clamping.
+  \item Recommended frameworks: GoogleTest, Catch2.
+\end{itemize}
+
+\section{TODO / Roadmap}
+\subsection{Short-term}
+\begin{itemize}
+  \item Move story content out of code into data files with a loader.
+  \item Fix absolute ImGui include paths and add a CMake build.
+  \item Review and fix \texttt{GameStateHistory::push()} trimming logic.
+  \item Clarify inventory \texttt{itemCount} semantics; fix slot vs quantity behavior.
+  \item Use smart pointers for node ownership to avoid manual memory issues.
+\end{itemize}
+
+\subsection{Medium-term}
+\begin{itemize}
+  \item Implement save/load of \texttt{GameState} (node id, stats, inventory, event queue).
+  \item Replace inventory linked list with an indexed container.
+  \item Enhanced event scheduler with conditional triggers and delayed events.
+  \item Improve UI navigation, keyboard and gamepad support.
+\end{itemize}
+
+\subsection{Long-term}
+\begin{itemize}
+  \item Add a story editor and content pipeline.
+  \item Expand narrative branches, add more endings and replayability features.
+  \item Explore AI-driven pack dynamics or multiplayer scenarios.
+\end{itemize}
+
+\section{Appendix: Selected code snippets}
+\subsection{WolfStats (from \texttt{Types.h})}
+\begin{lstlisting}[basicstyle=\small\ttfamily]
+struct WolfStats {
+    int health = 100;
+    int hunger = 30;
+    int energy = 80;
+    int reputation = 50;
+    int day = 1;
+
+    bool isAlive() const {
+        return health > 0 && hunger < 100;
+    }
+
+    void update() {
+        hunger += 3;
+        if (hunger > 80) health -= 5;
+        energy = std::max(0, energy - 2);
+        // clamp ...
+    }
+};
+\end{lstlisting}
+
+\subsection{Choice struct (from \texttt{DecisionTree.h})}
+\begin{lstlisting}[basicstyle=\small\ttfamily]
+struct Choice {
+    std::string text;
+    std::string description;
+    int energyCost;
+    std::vector<StatEffect> effects;
+    int nextNodeId;
+    Choice(const std::string& t, const std::string& d, int ec, const std::vector<StatEffect>& e, int nid);
+};
+\end{lstlisting}
+
+\section{Acknowledgements \& Licenses}
+\begin{itemize}
+  \item This project uses Dear ImGui and SDL2 — respect their licenses (MIT-like and zlib/SDL licenses respectively).
+  \item Add an explicit \texttt{LICENSE} file to the repository to declare your chosen license (MIT, Apache-2.0, etc.).
+\end{itemize}
+
+\section{Contact}
+For questions about the code or to contribute, open issues or pull requests in the repository where this source lives. Use the project's issue tracker or contact the maintainers listed in the repository metadata.
+
+\end{document}

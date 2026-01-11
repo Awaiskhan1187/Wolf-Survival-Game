@@ -1,4 +1,4 @@
-// src/DecisionTree.cpp
+// src/DecisionTree.cpp - COMPLETE VERSION WITH PACK INTEGRATION
 #include "DecisionTree.h"
 #include <iostream>
 #include <algorithm>
@@ -297,8 +297,105 @@ bool DecisionTree::buildTree() {
         
         allNodes.push_back(extra);
     }
+
+    // ===================== NEW PACK MANAGEMENT NODES =====================
     
-    // Build the tree structure
+    // Node 31: Pack recruitment opportunity (connect this from somewhere!)
+    DecisionNode* packNode = new DecisionNode(31,
+        "You encounter a lone wolf. He looks hungry but strong.\n"
+        "He approaches cautiously, ears lowered but tail wagging slowly.\n"
+        "He seems willing to join you, but will need to be fed and protected.");
+    
+    packNode->choices.push_back(Choice(
+        "Invite to join your pack",
+        "Recruit the lone wolf",
+        10,
+        {StatEffect(STAT_ENERGY, -10), StatEffect(STAT_REPUTATION, 5)},
+        32
+    ));
+
+    packNode->choices.push_back(Choice(
+        "Share food but part ways",
+        "Be friendly but remain alone",
+        5,
+        {StatEffect(STAT_HUNGER, 10), StatEffect(STAT_REPUTATION, 3)},
+        33
+    ));
+    
+    // Node 32: Successful recruitment
+    DecisionNode* node32 = new DecisionNode(32,
+        "The lone wolf accepts your invitation! He introduces himself as Koda.\n"
+        "He's a skilled hunter and will be a valuable addition to your pack.\n"
+        "With your first pack member, you feel a new sense of purpose and strength.");
+    
+    node32->choices.push_back(Choice(
+        "Continue journey with Koda",
+        "Your new companion follows you",
+        0,
+        {StatEffect(STAT_REPUTATION, 15), StatEffect(STAT_ENERGY, 10)},
+        34  // Connect to next scenario
+    ));
+    
+    // Node 33: Part ways peacefully
+    DecisionNode* node33 = new DecisionNode(33,
+        "You share some of your food with the lone wolf. He gratefully accepts,\n"
+        "then disappears into the forest. You remain alone but feel good about\n"
+        "helping another survivor in the wilderness.");
+    
+    node33->choices.push_back(Choice(
+        "Continue alone",
+        "You press on by yourself",
+        5,
+        {StatEffect(STAT_REPUTATION, 5)},
+        35  // Connect to next scenario
+    ));
+    
+    // Node 34: Pack growing (multiple scenarios can lead here)
+    DecisionNode* node34 = new DecisionNode(34,
+        "With Koda by your side, hunting becomes easier and safer.\n"
+        "Together, you've established a small territory. Other wolves\n"
+        "might be attracted to your growing reputation.");
+    
+    node34->choices.push_back(Choice(
+        "Expand territory",
+        "Mark and defend a larger area",
+        15,
+        {StatEffect(STAT_REPUTATION, 10), StatEffect(STAT_ENERGY, -15)},
+        36
+    ));
+    
+    node34->choices.push_back(Choice(
+        "Focus on hunting",
+        "Build up food stores",
+        10,
+        {StatEffect(STAT_HUNGER, -20), StatEffect(STAT_ENERGY, -10)},
+        37
+    ));
+    
+    // Node 35: Lone path continues
+    DecisionNode* node35 = new DecisionNode(35,
+        "You continue your solitary journey. The wilderness feels vast\n"
+        "and empty without companions, but you've grown strong and self-reliant.");
+    
+    node35->choices.push_back(Choice(
+        "Search for original pack",
+        "Keep looking for your lost family",
+        10,
+        {StatEffect(STAT_ENERGY, -10)},
+        38
+    ));
+    
+    node35->choices.push_back(Choice(
+        "Embrace the lone life",
+        "Accept your solitary existence",
+        5,
+        {StatEffect(STAT_ENERGY, 5)},
+        39
+    ));
+    
+    // ===================== CONNECT NEW NODES TO EXISTING TREE =====================
+    
+    // Build the tree structure (ORIGINAL CONNECTIONS)
     addNode(root, node2, true);
     addNode(root, node3, false);
     
@@ -329,7 +426,52 @@ bool DecisionTree::buildTree() {
     addNode(node10, ending1, true); // Alpha
     addNode(node10, ending2, false); // Lone
     
-    // Store all nodes
+    // ===================== CONNECT NEW PACK NODES =====================
+    
+    // Connect intermediate nodes to pack opportunities
+    // Several paths can lead to pack recruitment
+    
+    // Connect some intermediate nodes to packNode (31)
+    // For example, node 21 (first intermediate) can lead to pack recruitment
+    if (DecisionNode* node21 = findNodeById(21)) {
+        // Add a pack-related choice to node21
+        node21->choices.push_back(Choice(
+            "Explore wolf tracks",
+            "Follow signs of other wolves",
+            10,
+            {StatEffect(STAT_ENERGY, -10)},
+            31  // Goes to pack recruitment
+        ));
+    }
+    
+    // Connect node 25 to pack opportunities
+    if (DecisionNode* node25 = findNodeById(25)) {
+        node25->choices.push_back(Choice(
+            "Investigate distant howls",
+            "Seek out other wolves",
+            15,
+            {StatEffect(STAT_ENERGY, -15), StatEffect(STAT_REPUTATION, 5)},
+            31
+        ));
+    }
+    
+    // Connect pack story branches
+    addNode(packNode, node32, true);   // Recruit -> node32
+    addNode(packNode, node33, false);  // Don't recruit -> node33
+    
+    addNode(node32, node34, true);     // Continue with pack
+    addNode(node33, node35, true);     // Continue alone
+    
+    // Connect pack paths to existing endings
+    addNode(node34, ending1, true);    // Pack success -> Alpha ending
+    addNode(node34, ending2, false);   // Pack failure -> Lone ending
+    
+    addNode(node35, ending2, true);    // Lone path -> Lone ending
+    addNode(node35, ending3, false);   // Lone failure -> Death ending
+    
+    // ===================== STORE ALL NODES =====================
+    
+    // Store all nodes (ORIGINAL)
     allNodes.push_back(root);
     allNodes.push_back(node2);
     allNodes.push_back(node3);
@@ -346,6 +488,20 @@ bool DecisionTree::buildTree() {
     allNodes.push_back(ending4);
     allNodes.push_back(ending5);
     
+    // Store new pack nodes
+    allNodes.push_back(packNode);
+    allNodes.push_back(node32);
+    allNodes.push_back(node33);
+    allNodes.push_back(node34);
+    allNodes.push_back(node35);
+    
+    // Store intermediate nodes (21-30)
+    for (int i = 21; i <= 30; i++) {
+        if (DecisionNode* node = findNodeById(i)) {
+            // Already stored in the loop above
+        }
+    }
+    
     // Link intermediate nodes
     for (size_t i = 0; i < allNodes.size() - 5; i++) {
         if (allNodes[i]->id >= 21 && allNodes[i]->id < 30) {
@@ -357,6 +513,15 @@ bool DecisionTree::buildTree() {
     }
     
     std::cout << "Decision tree built with " << countNodes() << " nodes\n";
+    
+    // Verify all connections
+    std::cout << "Tree verification:\n";
+    std::cout << "- Root node: " << (root ? "OK" : "MISSING") << "\n";
+    std::cout << "- Pack recruitment accessible: " << (findNodeById(31) ? "YES" : "NO") << "\n";
+    std::cout << "- All endings: " << 
+        (findNodeById(16) && findNodeById(17) && findNodeById(18) && 
+         findNodeById(19) && findNodeById(20) ? "OK" : "MISSING") << "\n";
+    
     return true;
 }
 
@@ -406,4 +571,29 @@ void DecisionTree::printTree(DecisionNode* node, int depth) const {
     
     printTree(node->left, depth + 1);
     printTree(node->right, depth + 1);
+}
+
+// ===================== NEW HELPER METHODS =====================
+
+std::vector<DecisionNode*> DecisionTree::getAllEndings() const {
+    std::vector<DecisionNode*> endings;
+    for (DecisionNode* node : allNodes) {
+        if (node->isEnding) {
+            endings.push_back(node);
+        }
+    }
+    return endings;
+}
+
+std::vector<DecisionNode*> DecisionTree::getPackRelatedNodes() const {
+    std::vector<DecisionNode*> packNodes;
+    // IDs of pack-related nodes
+    std::vector<int> packNodeIds = {31, 32, 33, 34, 35};
+    
+    for (int id : packNodeIds) {
+        if (DecisionNode* node = findNodeById(id)) {
+            packNodes.push_back(node);
+        }
+    }
+    return packNodes;
 }

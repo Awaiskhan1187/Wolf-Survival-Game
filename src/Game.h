@@ -1,4 +1,4 @@
-// src/Game.h - UPDATED VERSION
+// src/Game.h - COMPLETE VERSION
 #ifndef GAME_H
 #define GAME_H
 
@@ -6,6 +6,9 @@
 #include "EventSystem.h"
 #include "Inventory.h"
 #include "Types.h"
+#include "Pack.h"
+#include "ActionQueue.h"
+#include "SaveSystem.h"
 #include <string>
 #include <vector>
 #include <stack>
@@ -41,7 +44,6 @@ private:
 public:
     void push(const GameState& state) {
         if (historyStack.size() >= MAX_HISTORY) {
-            // Remove oldest if we exceed limit
             std::stack<GameState> temp;
             while (historyStack.size() > MAX_HISTORY - 1) {
                 historyStack.pop();
@@ -79,11 +81,19 @@ private:
     EventSystem eventSystem;
     Inventory inventory;
     GameStateHistory stateHistory;
+    WolfPack wolfPack;
+    ActionQueue actionQueue;
+    SaveSystem saveSystem;
     
     // Game state
     WolfStats wolfStats;
     DecisionNode* currentNode;
     std::vector<std::string> eventLog;
+    int decisionsSinceLastSave;
+    std::string currentLocation;
+    bool showingPackWindow;
+    bool showingActionQueueWindow;
+    bool showingSaveLoadWindow;
     
     // UI state
     GameScreen currentScreen;
@@ -112,6 +122,24 @@ public:
     void applyEvent(const GameEvent& event);
     void processEvents();
     
+    // Pack management
+    bool recruitWolf(const std::string& name, WolfRole role, int strength, int huntingSkill);
+    bool hasWolfInPack(const std::string& name);
+    void feedPack();
+    void updatePackLoyalty(int change);
+    void processPackChallenges();
+    
+    // Action management
+    void startHunt();
+    void startScout();
+    void processActionQueue();
+    
+    // Save/Load
+    bool saveGame(int slot, const std::string& saveName);
+    bool loadGame(int slot);
+    bool autoSave();
+    bool loadAutoSave();
+    
 private:
     // Rendering methods
     void renderMainMenu();
@@ -125,6 +153,9 @@ private:
     void renderEventLog();
     void renderInventoryWindow();
     void renderStatsWindow();
+    void renderPackWindow();
+    void renderActionQueueWindow();
+    void renderSaveLoadWindow();
 };
 
 #endif

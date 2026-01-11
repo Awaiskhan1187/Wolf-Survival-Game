@@ -1,4 +1,4 @@
-// src/DecisionTree.h
+// src/DecisionTree.h - COMPLETE VERSION
 #ifndef DECISIONTREE_H
 #define DECISIONTREE_H
 
@@ -60,6 +60,10 @@ public:
     
     // Tree traversal
     void printTree(DecisionNode* node, int depth = 0) const;
+    
+    // Helper methods
+    std::vector<DecisionNode*> getAllEndings() const;
+    std::vector<DecisionNode*> getPackRelatedNodes() const;
 };
 
 #endif

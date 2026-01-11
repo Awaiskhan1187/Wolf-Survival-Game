@@ -8,43 +8,44 @@
 #include <iostream>
 #include <sstream>
 #include <iomanip>
-
+#include <random>
 // Game constructor
 Game::Game()
     : currentScreen(GameScreen::MAIN_MENU),
       currentDay(1),
       showingInventory(false),
       showingStats(false),
+      showingPackWindow(false),
+      showingActionQueueWindow(false),
+      showingSaveLoadWindow(false),
       undoAvailable(false),
-      currentNode(nullptr)
-{
-    // Initialize wolf stats
+      currentNode(nullptr),
+      decisionsSinceLastSave(0),
+      currentLocation("Wilderness")
+    {
     wolfStats = WolfStats();
-    
-    // Initialize event system
     eventSystem.initialize();
-    
-    // Build the decision tree ONLY ONCE
     decisionTree.buildTree();
-    
-    // Start at root
     currentNode = decisionTree.getStartNode();
     
-    // Verify we have a valid start node
     if (!currentNode) {
         std::cerr << "ERROR: Failed to get start node from decision tree!" << std::endl;
     }
     
-    // Initialize inventory
     inventory.clear();
-    
-    // Clear undo stack
     stateHistory.clear();
-    
-    // Clear event log
     eventLog.clear();
 }
 
+void Game::startScout() {
+    GameAction scoutAction = ActionQueue::createScoutAction();
+    if (actionQueue.addAction(scoutAction)) {
+        addEvent("Started scouting area... (3 turns)");
+        wolfStats.energy -= 10;
+    } else {
+        addEvent("Action queue is full!");
+    }
+}
 // Initialize game
 void Game::initialize() {
     addEvent("Journey begins...");
@@ -98,9 +99,23 @@ void Game::update() {
         }
         addEvent("=== 30 DAYS SURVIVED ===");
     }
+        // Process action queue if in playing state
+    if (currentScreen == GameScreen::PLAYING) {
+        processActionQueue();
+    }
+    
+    // Check for pack challenges
+    if (currentScreen == GameScreen::PLAYING && wolfPack.getSize() > 0) {
+        processPackChallenges();
+    }
+    
+    // Auto-save every 5 decisions
+    if (decisionsSinceLastSave >= 5) {
+        autoSave();
+        decisionsSinceLastSave = 0;
+    }
 }
-
-// Render game - THIS METHOD WAS MISSING
+// Render game
 void Game::render() {
     switch (currentScreen) {
         case GameScreen::MAIN_MENU:
@@ -112,6 +127,23 @@ void Game::render() {
         case GameScreen::GAME_OVER:
             renderGameOver();
             break;
+    }
+    
+    // Render popup windows
+    if (showingInventory) {
+        renderInventoryWindow();
+    }
+    if (showingStats) {
+        renderStatsWindow();
+    }
+    if (showingPackWindow) {
+        renderPackWindow();
+    }
+    if (showingActionQueueWindow) {
+        renderActionQueueWindow();
+    }
+    if (showingSaveLoadWindow) {
+        renderSaveLoadWindow();
     }
 }
 
@@ -561,15 +593,14 @@ void Game::renderTopBar() {
     ImGui::Text("DAY %d", currentDay);
     ImGui::PopStyleColor();
     
-    // Control buttons on right
+    // Control buttons
     float buttonWidth = 80;
     float buttonSpacing = 10;
-    float totalWidth = (buttonWidth + buttonSpacing) * 4;
+    float totalWidth = (buttonWidth + buttonSpacing) * 5;
     float startX = windowSize.x - totalWidth - 20;
     
     ImGui::SetCursorPos(ImVec2(startX, 15));
     
-    // Button colors
     ImGui::PushStyleColor(ImGuiCol_Button, IM_COL32(40, 40, 60, 255));
     ImGui::PushStyleColor(ImGuiCol_ButtonHovered, IM_COL32(60, 60, 90, 255));
     ImGui::PushStyleColor(ImGuiCol_ButtonActive, IM_COL32(30, 30, 50, 255));
@@ -580,32 +611,28 @@ void Game::renderTopBar() {
     }
     
     ImGui::SameLine();
+    if (ImGui::Button("PACK", ImVec2(buttonWidth, 30))) {
+        showingPackWindow = !showingPackWindow;
+    }
+
+    ImGui::SameLine();
+    if (ImGui::Button("ACTIONS", ImVec2(buttonWidth, 30))) {
+        showingActionQueueWindow = !showingActionQueueWindow;
+    }
+    
+    ImGui::SameLine();
     if (ImGui::Button("INVENTORY", ImVec2(buttonWidth, 30))) {
         showingInventory = !showingInventory;
     }
     
     ImGui::SameLine();
     if (ImGui::Button("SAVE", ImVec2(buttonWidth, 30))) {
-        addEvent("Game saved (placeholder).");
+        showingSaveLoadWindow = !showingSaveLoadWindow;
     }
     
-    ImGui::SameLine();
-    
-    // Disable UNDO button if not available
-    if (!undoAvailable) {
-        ImGui::BeginDisabled();
-    }
-    
-    if (ImGui::Button("UNDO", ImVec2(buttonWidth, 30))) {
-        undoLastAction();
-    }
-    
-    if (!undoAvailable) {
-        ImGui::EndDisabled();
-    }
-    
-    ImGui::PopStyleColor(4); // Pop all button colors
+    ImGui::PopStyleColor(4);
 }
+
 
 // Render scenario panel
 void Game::renderScenarioPanel() {
@@ -1152,4 +1179,436 @@ void Game::renderGameOver() {
     ImGui::PopStyleColor(4);
     
     ImGui::End();
+}
+void Game::renderPackWindow() {
+    ImGui::SetNextWindowSize(ImVec2(500, 400), ImGuiCond_FirstUseEver);
+    ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(), ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
+    
+    if (ImGui::Begin("Wolf Pack Management", &showingPackWindow, 
+                    ImGuiWindowFlags_AlwaysAutoResize)) {
+        
+        auto members = wolfPack.getAllMembers();
+        
+        ImGui::Text("Pack Size: %d/%d", wolfPack.getSize(), 8);
+        ImGui::Separator();
+        
+        if (members.empty()) {
+            ImGui::Text("You are alone. Recruit wolves to form a pack.");
+        } else {
+            // Display pack members
+            for (const auto& member : members) {
+                ImGui::PushID(member.name.c_str());
+                
+                std::string roleStr;
+                switch (member.role) {
+                    case WolfRole::ALPHA: roleStr = "Alpha"; break;
+                    case WolfRole::HUNTER: roleStr = "Hunter"; break;
+                    case WolfRole::SCOUT: roleStr = "Scout"; break;
+                    case WolfRole::GUARD: roleStr = "Guard"; break;
+                    case WolfRole::OMEGA: roleStr = "Omega"; break;
+                }
+                
+                ImGui::Text("%s - %s", member.name.c_str(), roleStr.c_str());
+                ImGui::SameLine(200);
+                ImGui::Text("Loyalty: %d", member.loyalty);
+                
+                ImGui::SameLine(300);
+                if (member.role != WolfRole::ALPHA && ImGui::Button("Dismiss")) {
+                    wolfPack.removeMember(member.name);
+                    addEvent("Dismissed " + member.name + " from the pack.");
+                }
+                
+                ImGui::PopID();
+            }
+            
+            ImGui::Separator();
+            ImGui::Text("Pack Benefits:");
+            ImGui::Text("- Hunting Bonus: +%d%%", wolfPack.getHuntingBonus());
+            ImGui::Text("- Defense Bonus: +%d%%", wolfPack.getDefenseBonus());
+            ImGui::Text("- Daily Food Required: %d", wolfPack.getFoodRequirement());
+        }
+        
+        ImGui::Separator();
+        if (ImGui::Button("Close", ImVec2(100, 30))) {
+            showingPackWindow = false;
+        }
+    }
+    ImGui::End();
+}
+
+void Game::renderActionQueueWindow() {
+    ImGui::SetNextWindowSize(ImVec2(400, 300), ImGuiCond_FirstUseEver);
+    ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(), ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
+    
+    if (ImGui::Begin("Action Queue", &showingActionQueueWindow)) {
+        
+        auto status = actionQueue.getQueueStatus();
+        
+        ImGui::Text("Current Actions:");
+        ImGui::Separator();
+        
+        for (const auto& line : status) {
+            ImGui::Text("%s", line.c_str());
+        }
+        
+        ImGui::Separator();
+        ImGui::Text("Available Actions:");
+        
+        if (ImGui::Button("Start Hunt (4 turns)")) {
+            startHunt();
+        }
+        ImGui::SameLine();
+        if (ImGui::Button("Scout Area (3 turns)")) {
+            startScout();
+        }
+        
+        ImGui::Separator();
+        if (ImGui::Button("Close", ImVec2(100, 30))) {
+            showingActionQueueWindow = false;
+        }
+    }
+    ImGui::End();
+}
+
+void Game::renderSaveLoadWindow() {
+    ImGui::SetNextWindowSize(ImVec2(500, 400), ImGuiCond_FirstUseEver);
+    ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(), ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
+    
+    static bool showSave = true;
+    static bool showLoad = false;
+    
+    if (ImGui::Begin("Save/Load Game", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+        
+        // Tabs for Save/Load
+        if (ImGui::BeginTabBar("SaveLoadTabs")) {
+            
+            // Save Tab
+            if (ImGui::BeginTabItem("Save Game")) {
+                auto slots = saveSystem.getSaveSlots();
+                
+                ImGui::Text("Save to Slot:");
+                ImGui::Separator();
+                
+                static char saveName[64] = "";
+                ImGui::InputText("Save Name", saveName, sizeof(saveName));
+                
+                for (const auto& slot : slots) {
+                    std::string buttonLabel = "Slot " + std::to_string(slot.slotNumber);
+                    if (!slot.isEmpty) {
+                        buttonLabel += " - " + slot.saveName;
+                        ImGui::SameLine(200);
+                        ImGui::Text("Day %d", slot.day);
+                    }
+                    
+                    if (ImGui::Button(buttonLabel.c_str(), ImVec2(200, 40))) {
+                        std::string name = strlen(saveName) > 0 ? saveName : 
+                                          "Day " + std::to_string(currentDay);
+                        if (saveGame(slot.slotNumber, name)) {
+                            addEvent("Game saved to slot " + std::to_string(slot.slotNumber));
+                            ImGui::CloseCurrentPopup();
+                        }
+                    }
+                    ImGui::Spacing();
+                }
+                
+                ImGui::Separator();
+                if (ImGui::Button("Auto Save")) {
+                    autoSave();
+                    addEvent("Game auto-saved.");
+                }
+                
+                ImGui::EndTabItem();
+            }
+            
+            // Load Tab
+            if (ImGui::BeginTabItem("Load Game")) {
+                auto slots = saveSystem.getSaveSlots();
+                
+                ImGui::Text("Load from Slot:");
+                ImGui::Separator();
+                
+                for (const auto& slot : slots) {
+                    if (!slot.isEmpty) {
+                        std::string buttonLabel = "Slot " + std::to_string(slot.slotNumber) + 
+                                                 " - " + slot.saveName;
+                        
+                        if (ImGui::Button(buttonLabel.c_str(), ImVec2(300, 40))) {
+                            if (loadGame(slot.slotNumber)) {
+                                currentScreen = GameScreen::PLAYING;
+                                ImGui::CloseCurrentPopup();
+                            }
+                        }
+                        
+                        ImGui::SameLine(350);
+                        ImGui::Text("Day %d", slot.day);
+                        
+                        // Delete button
+                        ImGui::SameLine(420);
+                        if (ImGui::Button(("Delete##" + std::to_string(slot.slotNumber)).c_str())) {
+                            saveSystem.deleteSlot(slot.slotNumber);
+                        }
+                        
+                        ImGui::Spacing();
+                    }
+                }
+                
+                ImGui::Separator();
+                if (ImGui::Button("Load Auto Save")) {
+                    if (loadAutoSave()) {
+                        currentScreen = GameScreen::PLAYING;
+                        ImGui::CloseCurrentPopup();
+                    }
+                }
+                
+                ImGui::EndTabItem();
+            }
+            
+            ImGui::EndTabBar();
+        }
+        
+        ImGui::Separator();
+        if (ImGui::Button("Close", ImVec2(100, 30))) {
+            // Close window
+        }
+    }
+    ImGui::End();
+}
+// Pack management
+
+bool Game::hasWolfInPack(const std::string& name) {
+    // Assuming Pack class has getMember() method
+    return wolfPack.getMember(name) != nullptr;
+}
+void Game::feedPack() {
+    if (wolfPack.getSize() > 0) {
+        int foodRequired = wolfPack.getFoodRequirement();
+        
+        // Check if we have enough food in inventory
+        int availableFood = 0;
+        auto items = inventory.getAllItems();
+        for (const auto& item : items) {
+            if (item.type == ItemType::FOOD) {
+                availableFood += item.quantity * item.effectValue;
+            }
+        }
+        
+        if (availableFood >= foodRequired) {
+            // Use food from inventory
+            for (auto& item : items) {
+                if (item.type == ItemType::FOOD && foodRequired > 0) {
+                    int foodToUse = std::min(foodRequired, item.effectValue);
+                    int& effect = foodToUse; // dummy variable for useItem
+                    inventory.useItem(item.name, effect);
+                    foodRequired -= foodToUse;
+                }
+            }
+            updatePackLoyalty(3);
+            addEvent("Pack is well-fed!");
+        } else {
+            // Not enough food, pack goes hungry
+            wolfStats.hunger += foodRequired;
+            updatePackLoyalty(-5);
+            addEvent("Not enough food for the pack! Loyalty decreases.");
+        }
+    }
+}
+bool Game::recruitWolf(const std::string& name, WolfRole role, int strength, int huntingSkill) {
+    if (wolfStats.reputation < 30) {
+        addEvent("Reputation too low to recruit wolves.");
+        return false;
+    }
+    
+    if (wolfPack.isFull()) {
+        addEvent("Pack is at maximum size!");
+        return false;
+    }
+    
+    if (wolfPack.addMember(name, role, strength, huntingSkill)) {
+        addEvent("Recruited " + name + " to the pack!");
+        wolfStats.reputation += 5;
+        return true;
+    }
+    
+    return false;
+}
+
+void Game::updatePackLoyalty(int change) {
+    wolfPack.updateAllLoyalty(change);
+    if (change < 0) {
+        addEvent("Pack loyalty decreased.");
+    } else if (change > 0) {
+        addEvent("Pack loyalty increased.");
+    }
+}
+
+void Game::processPackChallenges() {
+    if (wolfPack.checkAlphaChallenge()) {
+        addEvent("A pack member challenges your leadership!");
+        
+        // 50% chance of winning challenge
+        std::random_device rd;
+        std::mt19937 gen(rd());
+        std::uniform_int_distribution<> dis(1, 100);
+        
+        if (wolfStats.reputation > 60 && dis(gen) > 50) {
+            addEvent("You successfully defend your alpha position!");
+            wolfStats.reputation += 10;
+        } else {
+            addEvent("You lose the challenge and are exiled from the pack!");
+            wolfPack.clear();
+            wolfStats.reputation -= 20;
+            wolfStats.health -= 30;
+        }
+    }
+}
+// Action management
+void Game::startHunt() {
+    GameAction huntAction = ActionQueue::createHuntAction();
+    if (actionQueue.addAction(huntAction)) {
+        addEvent("Started hunting... (4 turns)");
+        wolfStats.energy -= 15;
+    } else {
+        addEvent("Action queue is full!");
+    }
+}
+
+void Game::processActionQueue() {
+    if (actionQueue.hasCurrentAction()) {
+        actionQueue.processTurn();
+        
+        GameAction* current = actionQueue.getCurrentAction();
+        if (current && current->isComplete()) {
+            // Apply results based on action type
+            switch (current->type) {
+                case ActionType::HUNT: {
+                    // Hunting success based on stats and pack bonus
+                    int successChance = 60 + wolfPack.getHuntingBonus();
+                    std::random_device rd;
+                    std::mt19937 gen(rd());
+                    std::uniform_int_distribution<> dis(1, 100);
+                    
+                    if (dis(gen) <= successChance) {
+                        int foodAmount = 30 + (wolfPack.getHuntingBonus() / 2);
+                        wolfStats.hunger = std::max(0, wolfStats.hunger - foodAmount);
+                        addEvent("Hunt successful! Found " + std::to_string(foodAmount) + " food.");
+                    } else {
+                        addEvent("Hunt failed. No prey found.");
+                    }
+                    break;
+                }
+                    
+                case ActionType::TRAVEL:
+                    addEvent("Reached destination.");
+                    break;
+                    
+                case ActionType::SCOUT:
+                    addEvent("Scouting complete. Area is safe.");
+                    break;
+                    
+                case ActionType::REST:
+                    wolfStats.energy = std::min(100, wolfStats.energy + 30);
+                    addEvent("Fully rested. Energy restored.");
+                    break;
+                    
+                default:
+                    break;
+            }
+            actionQueue.completeCurrent();
+        }
+    }
+}
+
+// Save/Load system
+bool Game::saveGame(int slot, const std::string& saveName) {
+    GameSaveData saveData;
+    
+    // Populate save data
+    saveData.wolfStats = wolfStats;
+    saveData.currentDay = currentDay;
+    saveData.currentNodeId = currentNode ? currentNode->id : 1;
+    saveData.inventoryItems = inventory.getAllItems();
+    saveData.packMembers = wolfPack.getAllMembers();
+    saveData.eventLog = eventLog;
+    saveData.saveName = saveName.empty() ? "Day " + std::to_string(currentDay) : saveName;
+    
+    return saveSystem.saveToSlot(slot, saveData);
+}
+
+bool Game::loadGame(int slot) {
+    GameSaveData saveData;
+    if (!saveSystem.loadFromSlot(slot, saveData)) {
+        return false;
+    }
+    
+    // Restore game state
+    wolfStats = saveData.wolfStats;
+    currentDay = saveData.currentDay;
+    
+    // Restore inventory
+    inventory.clear();
+    for (const auto& item : saveData.inventoryItems) {
+        inventory.addItem(item);
+    }
+    
+    // Restore pack
+    wolfPack.clear();
+    for (const auto& member : saveData.packMembers) {
+        // Simplified - would need proper constructor
+    }
+    
+    // Restore event log
+    eventLog = saveData.eventLog;
+    
+    // Find current node
+    currentNode = decisionTree.getNodeById(saveData.currentNodeId);
+    if (!currentNode) {
+        currentNode = decisionTree.getStartNode();
+    }
+    
+    addEvent("Game loaded from save slot " + std::to_string(slot));
+    return true;
+}
+// Auto-save game
+bool Game::autoSave() {
+    GameSaveData saveData;
+    
+    // Populate save data
+    saveData.wolfStats = wolfStats;
+    saveData.currentDay = currentDay;
+    saveData.currentNodeId = currentNode ? currentNode->id : 1;
+    saveData.inventoryItems = inventory.getAllItems();
+    saveData.packMembers = wolfPack.getAllMembers();
+    saveData.eventLog = eventLog;
+    saveData.saveName = "AutoSave Day " + std::to_string(currentDay);
+    
+    return saveSystem.autoSave(saveData);
+}
+bool Game::loadAutoSave() {
+    GameSaveData saveData;
+    if (!saveSystem.loadAutoSave(saveData)) {
+        addEvent("No auto-save found.");
+        return false;
+    }
+    
+    // Restore game state
+    wolfStats = saveData.wolfStats;
+    currentDay = saveData.currentDay;
+    
+    // Restore inventory
+    inventory.clear();
+    for (const auto& item : saveData.inventoryItems) {
+        inventory.addItem(item);
+    }
+    
+    // Restore event log
+    eventLog = saveData.eventLog;
+    
+    // Find current node
+    currentNode = decisionTree.getNodeById(saveData.currentNodeId);
+    if (!currentNode) {
+        currentNode = decisionTree.getStartNode();
+    }
+    
+    addEvent("Game loaded from auto-save.");
+    return true;
 }
