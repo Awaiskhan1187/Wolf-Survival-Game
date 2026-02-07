@@ -10,6 +10,9 @@ WolfSurvival: \
   CMakeFiles/WolfSurvival.dir/src/Pack.cpp.o \
   CMakeFiles/WolfSurvival.dir/src/ActionQueue.cpp.o \
   CMakeFiles/WolfSurvival.dir/src/SaveSystem.cpp.o \
+  CMakeFiles/WolfSurvival.dir/src/ASCIIArt.cpp.o \
+  CMakeFiles/WolfSurvival.dir/src/AchievementSystem.cpp.o \
+  CMakeFiles/WolfSurvival.dir/src/SoundSystem.cpp.o \
   CMakeFiles/WolfSurvival.dir/libs/imgui/imgui.cpp.o \
   CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_draw.cpp.o \
   CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_tables.cpp.o \
@@ -106,6 +109,12 @@ CMakeFiles/WolfSurvival.dir/src/Pack.cpp.o:
 CMakeFiles/WolfSurvival.dir/src/ActionQueue.cpp.o:
 
 CMakeFiles/WolfSurvival.dir/src/SaveSystem.cpp.o:
+
+CMakeFiles/WolfSurvival.dir/src/ASCIIArt.cpp.o:
+
+CMakeFiles/WolfSurvival.dir/src/AchievementSystem.cpp.o:
+
+CMakeFiles/WolfSurvival.dir/src/SoundSystem.cpp.o:
 
 CMakeFiles/WolfSurvival.dir/libs/imgui/imgui.cpp.o:
 

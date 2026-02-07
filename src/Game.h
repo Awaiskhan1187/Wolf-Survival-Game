@@ -9,6 +9,9 @@
 #include "Pack.h"
 #include "ActionQueue.h"
 #include "SaveSystem.h"
+#include "ASCIIArt.h"
+#include "AchievementSystem.h"
+#include "SoundSystem.h"
 #include <string>
 #include <vector>
 #include <stack>
@@ -84,6 +87,9 @@ private:
     WolfPack wolfPack;
     ActionQueue actionQueue;
     SaveSystem saveSystem;
+    ASCIIArt asciiArt;
+    AchievementSystem achievementSystem;
+    SoundSystem soundSystem;
     
     // Game state
     WolfStats wolfStats;
@@ -102,6 +108,8 @@ private:
     bool showingInventory;
     bool showingStats;
     bool undoAvailable;
+    bool showingAchievementsWindow;
+    bool soundEnabled;
     
 public:
     // Constructor and core methods
@@ -156,6 +164,20 @@ private:
     void renderPackWindow();
     void renderActionQueueWindow();
     void renderSaveLoadWindow();
+
+    void renderAchievementsWindow();
+    void renderSoundSettingsWindow();
+    void renderHelpWindow();
+    
+    // Add achievement triggers
+    void triggerAchievementCheck();
+    void updateAchievements();
+    
+    // Add ASCII art display
+    void renderASCIIArt();
+    
+    // Add sound controls
+    void toggleSound();
 };
 
 #endif

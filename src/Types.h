@@ -4,59 +4,67 @@
 
 #include <string>
 #include <vector>
-#include <climits>
 
-// Forward declarations
-struct WolfStats;
-
-// Stat types
-enum StatType { 
-    STAT_HEALTH, 
-    STAT_HUNGER, 
-    STAT_ENERGY, 
-    STAT_REPUTATION 
+// Stat types enum
+enum StatType {
+    STAT_HEALTH,
+    STAT_HUNGER,
+    STAT_ENERGY,
+    STAT_REPUTATION
 };
 
 // Stat effect structure
 struct StatEffect {
-    StatType type;
+    StatType stat;
     int value;
     
-    StatEffect(StatType t, int v) : type(t), value(v) {}
+    StatEffect(StatType s, int v) : stat(s), value(v) {}
 };
 
-// Wolf statistics
+// Wolf stats structure
 struct WolfStats {
-    int health = 100;
-    int hunger = 30;
-    int energy = 80;
-    int reputation = 50;
-    int day = 1;
+    int health;
+    int hunger;
+    int energy;
+    int reputation;
     
-    WolfStats() = default;
+    WolfStats() : health(100), hunger(50), energy(100), reputation(50) {}
     
-    WolfStats(int h, int hu, int e, int r, int d) 
-        : health(h), hunger(hu), energy(e), reputation(r), day(d) {}
-    
-    bool isAlive() const {
-        return health > 0 && hunger < 100;
+    void applyEffect(const StatEffect& effect) {
+        switch (effect.stat) {
+            case STAT_HEALTH:
+                health += effect.value;
+                if (health > 100) health = 100;
+                if (health < 0) health = 0;
+                break;
+            case STAT_HUNGER:
+                hunger += effect.value;
+                if (hunger > 100) hunger = 100;
+                if (hunger < 0) hunger = 0;
+                break;
+            case STAT_ENERGY:
+                energy += effect.value;
+                if (energy > 100) energy = 100;
+                if (energy < 0) energy = 0;
+                break;
+            case STAT_REPUTATION:
+                reputation += effect.value;
+                if (reputation > 100) reputation = 100;
+                if (reputation < 0) reputation = 0;
+                break;
+        }
     }
     
-    void update() {
-        hunger += 3;
-        if (hunger > 80) health -= 5;
-        energy = std::max(0, energy - 2);
-        
-        // Clamp values
-        if (health > 100) health = 100;
-        if (health < 0) health = 0;
-        if (hunger > 100) hunger = 100;
-        if (hunger < 0) hunger = 0;
-        if (energy > 100) energy = 100;
-        if (energy < 0) energy = 0;
-        if (reputation > 100) reputation = 100;
-        if (reputation < 0) reputation = 0;
+    void applyEffects(const std::vector<StatEffect>& effects) {
+        for (const auto& effect : effects) {
+            applyEffect(effect);
+        }
     }
+    
+    bool isDead() const { return health <= 0; }
+    bool isStarving() const { return hunger >= 90; }
+    bool isExhausted() const { return energy <= 10; }
+    bool isHealthy() const { return health >= 80 && hunger <= 30 && energy >= 50; }
 };
 
 #endif

@@ -17,13 +17,14 @@ enum class WolfRole {
 struct PackMember {
     std::string name;
     WolfRole role;
-    int loyalty;  // 0-100
-    int strength; // 0-100
-    int huntingSkill; // 0-100
+    int loyalty;
+    int strength;
+    int huntingSkill;
+    
     PackMember* next;
     
-    PackMember(const std::string& n, WolfRole r, int s, int h)
-        : name(n), role(r), loyalty(70), strength(s), huntingSkill(h), next(nullptr) {}
+    PackMember(const std::string& n, WolfRole r, int str, int hunt)
+        : name(n), role(r), loyalty(50), strength(str), huntingSkill(hunt), next(nullptr) {}
     
     void updateLoyalty(int change) {
         loyalty += change;
@@ -36,7 +37,7 @@ class WolfPack {
 private:
     PackMember* head;
     int packSize;
-    const int MAX_PACK_SIZE = 8;
+    const int MAX_PACK_SIZE = 10;
     
     PackMember* findMember(const std::string& name);
     
@@ -48,27 +49,21 @@ public:
     bool removeMember(const std::string& name);
     PackMember* getMember(const std::string& name);
     
-    // Pack benefits
-    int getHuntingBonus() const;  // Increased success rate
-    int getDefenseBonus() const;  // Protection from threats
-    int getFoodRequirement() const; // Food needed per day
-    
-    void updateAllLoyalty(int change); // After feeding, events, etc
-    
-    // Pack challenges
-    bool checkAlphaChallenge() const; // Random chance of challenge
-    void processChallenge(); // Handle alpha challenge
-    
-    // Display
-    void displayPack() const;
-    std::vector<PackMember> getAllMembers() const;
-    
-    int getSize() const { return packSize; }
+    int getPackSize() const { return packSize; }
     bool isFull() const { return packSize >= MAX_PACK_SIZE; }
     bool isEmpty() const { return packSize == 0; }
     
-    // Save/Load
+    int getHuntingBonus() const;
+    int getDefenseBonus() const;
+    int getFoodRequirement() const;
+    
+    void updateAllLoyalty(int change);
+    bool checkAlphaChallenge() const;
+    
+    void displayPack() const;
     void clear();
+    
+    std::vector<PackMember> getAllMembers() const;
 };
 
 #endif

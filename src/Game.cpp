@@ -37,6 +37,154 @@ Game::Game()
     eventLog.clear();
 }
 
+void Game::renderHelpWindow() {
+    ImGui::SetNextWindowSize(ImVec2(500, 600), ImGuiCond_FirstUseEver);
+    ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(), 
+                           ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
+    
+    if (ImGui::Begin("Game Help & Tutorial", nullptr, 
+                    ImGuiWindowFlags_NoCollapse)) {
+        
+        if (ImGui::BeginTabBar("HelpTabs")) {
+            
+            if (ImGui::BeginTabItem("Getting Started")) {
+                ImGui::TextWrapped("Welcome to Wolf Survival Adventure!");
+                ImGui::Spacing();
+                ImGui::TextWrapped("You are a lone wolf separated from your pack. Your goal is to survive for 30 days in the wilderness.");
+                ImGui::Spacing();
+                ImGui::Text("Controls:");
+                ImGui::BulletText("Click on choice buttons to make decisions");
+                ImGui::BulletText("Monitor your stats (Health, Hunger, Energy, Reputation)");
+                ImGui::BulletText("Use items from inventory when needed");
+                ImGui::BulletText("Recruit wolves to form a pack for bonuses");
+                ImGui::BulletText("Use Undo button to reverse last decision");
+                ImGui::EndTabItem();
+            }
+            
+            if (ImGui::BeginTabItem("Stats Guide")) {
+                ImGui::Text("Health (❤️):");
+                ImGui::BulletText("Decreases when injured or starving");
+                ImGui::BulletText("At 0: Game Over");
+                ImGui::BulletText("Restore with herbs or resting");
+                
+                ImGui::Text("Hunger (🍖):");
+                ImGui::BulletText("Increases over time (3 per day)");
+                ImGui::BulletText("Above 80: Health decreases");
+                ImGui::BulletText("At 100: Game Over");
+                ImGui::BulletText("Reduce by hunting or eating");
+                
+                ImGui::Text("Energy (⚡):");
+                ImGui::BulletText("Required for actions");
+                ImGui::BulletText("Restore by resting");
+                ImGui::BulletText("Low energy limits choices");
+                
+                ImGui::Text("Reputation (🏆):");
+                ImGui::BulletText("Affects wolf interactions");
+                ImGui::BulletText("High reputation helps recruitment");
+                ImGui::BulletText("Gained by successful leadership");
+                ImGui::EndTabItem();
+            }
+            
+            if (ImGui::BeginTabItem("Tips & Strategies")) {
+                ImGui::TextWrapped("Survival Tips:");
+                ImGui::Spacing();
+                ImGui::BulletText("Always prioritize food when hunger is above 50");
+                ImGui::BulletText("Rest when energy is below 30");
+                ImGui::BulletText("Build a pack for hunting and defense bonuses");
+                ImGui::BulletText("Save healing items for emergencies");
+                ImGui::BulletText("Explore different paths to find resources");
+                ImGui::Spacing();
+                ImGui::Text("Multiple Endings:");
+                ImGui::BulletText("Alpha Wolf: Form a strong pack and lead");
+                ImGui::BulletText("Lone Wanderer: Survive alone successfully");
+                ImGui::BulletText("Reunion: Find your original pack");
+                ImGui::BulletText("Tragic Death: Various failure conditions");
+                ImGui::EndTabItem();
+            }
+            
+            if (ImGui::BeginTabItem("Achievements")) {
+                ImGui::TextWrapped("Complete challenges to unlock achievements!");
+                ImGui::Spacing();
+                ImGui::Text("Some achievements to aim for:");
+                ImGui::BulletText("Survivor: Survive 7 and 30 days");
+                ImGui::BulletText("Pack Leader: Recruit 5 wolves");
+                ImGui::BulletText("Hunter Master: Successfully hunt 10 times");
+                ImGui::BulletText("Completionist: Unlock all endings");
+                ImGui::BulletText("Perfect Health: Maintain 100 health for 5 days");
+                ImGui::EndTabItem();
+            }
+            
+            ImGui::EndTabBar();
+        }
+        
+        ImGui::Separator();
+        if (ImGui::Button("Close", ImVec2(100, 30))) {
+            // Close window
+        }
+    }
+    ImGui::End();
+}
+
+
+void Game::renderAchievementsWindow() {
+    ImGui::SetNextWindowSize(ImVec2(600, 500), ImGuiCond_FirstUseEver);
+    ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(), 
+                           ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
+    
+    if (ImGui::Begin("Achievements", &showingAchievementsWindow)) {
+        auto allAchievements = achievementSystem.getAllAchievements();
+        int unlocked = achievementSystem.getTotalUnlocked();
+        int total = achievementSystem.getTotalAchievements();
+        
+        ImGui::Text("Progress: %d/%d (%.1f%%)", unlocked, total, 
+                   (float)unlocked/total * 100.0f);
+        ImGui::ProgressBar((float)unlocked/total, ImVec2(-1, 20));
+        ImGui::Separator();
+        
+        // Display achievements in a table
+        ImGui::BeginChild("AchievementList", ImVec2(0, 0), true);
+        
+        for (const auto& ach : allAchievements) {
+            ImGui::PushID(ach.name.c_str());
+            
+            ImGui::BeginGroup();
+            
+            // Icon and name
+            ImGui::Text("%s %s", ach.icon.c_str(), ach.name.c_str());
+            
+            // Description
+            ImGui::SameLine(200);
+            ImGui::TextDisabled("%s", ach.description.c_str());
+            
+            // Progress
+            ImGui::SameLine(400);
+            if (ach.unlocked) {
+                ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(100, 200, 100, 255));
+                ImGui::Text("UNLOCKED");
+                ImGui::PopStyleColor();
+            } else {
+                ImGui::Text("%d/%d", ach.progress, ach.target);
+                float progress = (float)ach.progress / ach.target;
+                ImGui::SameLine(450);
+                ImGui::ProgressBar(progress, ImVec2(100, 15));
+            }
+            
+            ImGui::EndGroup();
+            
+            ImGui::Separator();
+            ImGui::PopID();
+        }
+        
+        ImGui::EndChild();
+        
+        ImGui::Separator();
+        if (ImGui::Button("Close", ImVec2(100, 30))) {
+            showingAchievementsWindow = false;
+        }
+    }
+    ImGui::End();
+}
+
 void Game::startScout() {
     GameAction scoutAction = ActionQueue::createScoutAction();
     if (actionQueue.addAction(scoutAction)) {
@@ -44,6 +192,19 @@ void Game::startScout() {
         wolfStats.energy -= 10;
     } else {
         addEvent("Action queue is full!");
+    }
+}
+void Game::triggerAchievementCheck() {
+    // Check health achievement
+    if (wolfStats.health == 100) {
+        static int perfectHealthDays = 0;
+        perfectHealthDays++;
+        if (perfectHealthDays >= 5) {
+            
+            achievementSystem.onHealthFull();
+        }
+    } else {
+        static int perfectHealthDays = 0;
     }
 }
 // Initialize game
@@ -60,7 +221,7 @@ void Game::update() {
     if (currentScreen != GameScreen::PLAYING) {
         return;
     }
-    
+    triggerAchievementCheck();
     // Don't update if we're at an ending
     if (currentNode && currentNode->isEnding) {
         // Automatically transition to game over after a moment
@@ -82,7 +243,7 @@ void Game::update() {
     }
     
     // Check game over conditions
-    if (!wolfStats.isAlive()) {
+    if (wolfStats.isDead()) {
         currentScreen = GameScreen::GAME_OVER;
         if (wolfStats.health <= 0) {
             gameEnding = "TRAGIC DEATH ENDING\n\nYou succumbed to your injuries in the wilderness.\nThe cold forest claims another victim.";
@@ -105,7 +266,7 @@ void Game::update() {
     }
     
     // Check for pack challenges
-    if (currentScreen == GameScreen::PLAYING && wolfPack.getSize() > 0) {
+    if (currentScreen == GameScreen::PLAYING && wolfPack.getPackSize() > 0) {
         processPackChallenges();
     }
     
@@ -115,6 +276,8 @@ void Game::update() {
         decisionsSinceLastSave = 0;
     }
 }
+
+
 // Render game
 void Game::render() {
     switch (currentScreen) {
@@ -157,7 +320,7 @@ void Game::applyEvent(const GameEvent& event) {
     
     // Apply stat effects
     for (const auto& effect : event.effects) {
-        switch (effect.type) {
+        switch (effect.stat) {
             case STAT_HEALTH:
                 wolfStats.health += effect.value;
                 break;
@@ -236,8 +399,7 @@ bool Game::undoLastAction() {
     return true;
 }
 
-void Game::startNewGame()
-{
+void Game::startNewGame(){
     // DO NOT rebuild the tree - it's already built
     
     // Reset to start node
@@ -310,7 +472,7 @@ void Game::makeChoice(int choiceIndex) {
     
     // Apply stat effects
     for (const auto& effect : choice.effects) {
-        switch (effect.type) {
+        switch (effect.stat) {
             case STAT_HEALTH:
                 wolfStats.health += effect.value;
                 addEvent(effect.value < 0 ? 
@@ -356,10 +518,6 @@ void Game::makeChoice(int choiceIndex) {
         
         // Increment day
         currentDay++;
-        wolfStats.day = currentDay;
-        
-        // Update stats for new day
-        wolfStats.update();
         
         // Add day summary
         addEvent("--- Day " + std::to_string(currentDay) + " begins ---");
@@ -405,119 +563,87 @@ void Game::addEvent(const std::string& event) {
 // Render main menu - FIXED VERSION
 void Game::renderMainMenu() {
     ImGuiViewport* viewport = ImGui::GetMainViewport();
+    if (!viewport) {
+        return;
+    }
+
     ImGui::SetNextWindowPos(viewport->Pos);
     ImGui::SetNextWindowSize(viewport->Size);
-    
-    ImGui::Begin("Main Menu", nullptr, 
-        ImGuiWindowFlags_NoDecoration | 
-        ImGuiWindowFlags_NoMove | 
-        ImGuiWindowFlags_NoSavedSettings |
-        ImGuiWindowFlags_NoBackground);
-    
-    ImDrawList* drawList = ImGui::GetWindowDrawList();
-    ImVec2 windowPos = ImGui::GetWindowPos();
-    ImVec2 windowSize = ImGui::GetWindowSize();
-    drawList->AddRectFilled(windowPos, 
-                           ImVec2(windowPos.x + windowSize.x, windowPos.y + windowSize.y), 
-                           IM_COL32(10, 10, 20, 255));
-    
-    float centerX = windowSize.x * 0.5f;
-    
-    // Title
-    ImGui::SetCursorPosY(100);
-    const char* title = "WOLF SURVIVAL ADVENTURE";
-    float titleWidth = ImGui::CalcTextSize(title).x * 2.5f;
-    ImGui::SetCursorPosX(centerX - titleWidth * 0.5f);
-    ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(230, 150, 25, 255));
-    ImGui::SetWindowFontScale(2.5f);
-    ImGui::Text("%s", title);
-    ImGui::SetWindowFontScale(1.0f);
-    ImGui::PopStyleColor();
-    
-    // Subtitle
-    ImGui::SetCursorPosY(180);
-    const char* subtitle = "A Decision Tree Adventure";
-    float subtitleWidth = ImGui::CalcTextSize(subtitle).x * 1.2f;
-    ImGui::SetCursorPosX(centerX - subtitleWidth * 0.5f);
-    ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(180, 180, 180, 255));
-    ImGui::SetWindowFontScale(1.2f);
-    ImGui::Text("%s", subtitle);
-    ImGui::SetWindowFontScale(1.0f);
-    ImGui::PopStyleColor();
-    
-    // NEW GAME button
-    ImGui::SetCursorPosY(280);
-    ImGui::SetCursorPosX(centerX - 100);
-    
-    ImGui::PushStyleColor(ImGuiCol_Button, IM_COL32(40, 70, 40, 255));
-    ImGui::PushStyleColor(ImGuiCol_ButtonHovered, IM_COL32(60, 100, 60, 255));
-    ImGui::PushStyleColor(ImGuiCol_ButtonActive, IM_COL32(30, 60, 30, 255));
-    ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(255, 255, 255, 255));
-    
-    if (ImGui::Button("NEW GAME", ImVec2(200, 60))) {
-        std::cout << "NEW GAME button clicked!" << std::endl;
-        startNewGame();
+
+    if (ImGui::Begin("Main Menu", nullptr, ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoSavedSettings)) {
+        float centerX = ImGui::GetWindowSize().x * 0.5f;
+        
+        ImGui::SetCursorPosX(centerX - 100);
+        ImGui::SetCursorPosY(100);
+        ImGui::Text("WOLF SURVIVAL");
+
+        ImGui::SetCursorPosX(centerX - 100);
+        ImGui::SetCursorPosY(200);
+        if (ImGui::Button("NEW GAME", ImVec2(200, 50))) {
+            startNewGame();
+        }
     }
-    ImGui::PopStyleColor(4);
-    
-    // CONTINUE button (disabled for now)
-    ImGui::SetCursorPosY(360);
-    ImGui::SetCursorPosX(centerX - 100);
-    
-    ImGui::PushStyleColor(ImGuiCol_Button, IM_COL32(40, 40, 60, 200));
-    ImGui::PushStyleColor(ImGuiCol_ButtonHovered, IM_COL32(40, 40, 60, 200));
-    ImGui::PushStyleColor(ImGuiCol_ButtonActive, IM_COL32(40, 40, 60, 200));
-    ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(120, 120, 120, 255));
-    
-    ImGui::BeginDisabled();
-    ImGui::Button("CONTINUE", ImVec2(200, 60));
-    ImGui::EndDisabled();
-    
-    ImGui::PopStyleColor(4);
-    
-    if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {
-        ImGui::SetTooltip("Save/Load not yet implemented");
-    }
-    
-    // QUIT button
-    ImGui::SetCursorPosY(440);
-    ImGui::SetCursorPosX(centerX - 100);
-    
-    ImGui::PushStyleColor(ImGuiCol_Button, IM_COL32(60, 30, 30, 255));
-    ImGui::PushStyleColor(ImGuiCol_ButtonHovered, IM_COL32(90, 40, 40, 255));
-    ImGui::PushStyleColor(ImGuiCol_ButtonActive, IM_COL32(50, 20, 20, 255));
-    ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(255, 255, 255, 255));
-    
-    if (ImGui::Button("QUIT", ImVec2(200, 60))) {
-        // Set done flag (handled in main.cpp)
-        std::cout << "QUIT button clicked" << std::endl;
-        exit(0); // Force quit
-    }
-    ImGui::PopStyleColor(4);
-    
-    // Footer
-    ImGui::SetCursorPosY(windowSize.y - 50);
-    ImGui::SetCursorPosX(20);
-    ImGui::TextColored(ImVec4(0.5f, 0.5f, 0.5f, 1.0f), 
-        "Data Structures Project - Wolf Survival Game");
-    
     ImGui::End();
+}
+
+void Game::renderASCIIArt() {
+    // Fixed ASCII art display - no nested BeginChild calls
+    ImVec2 asciiSize(200, 150);
+    
+    // Create child window for ASCII art
+    bool asciiVisible = ImGui::BeginChild("ASCIIPanel", asciiSize, true, 
+                                         ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse);
+    
+    if (asciiVisible) {
+        // Determine which ASCII art to show based on game state
+        std::string ascii;
+        if (currentNode && currentNode->scenario.find("hunt") != std::string::npos) {
+            ascii = asciiArt.getWolfHunting();
+        } else if (wolfStats.health < 30) {
+            ascii = asciiArt.getWolfInjured();
+        } else if (wolfPack.getPackSize() > 0) {
+            ascii = asciiArt.getWolfAlpha();
+        } else if (wolfStats.energy < 30) {
+            ascii = asciiArt.getWolfResting();
+        } else {
+            ascii = asciiArt.getWolfArt(0);
+        }
+        
+        // Display ASCII art
+        ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(200, 200, 150, 255));
+        ImGui::TextWrapped("%s", ascii.c_str());
+        ImGui::PopStyleColor();
+        
+        // Display status bars
+        ImGui::Separator();
+        ImGui::Text("%s", asciiArt.getHealthIndicator(wolfStats.health).c_str());
+        ImGui::Text("%s", asciiArt.getHungerIndicator(wolfStats.hunger).c_str());
+        ImGui::Text("%s", asciiArt.getEnergyIndicator(wolfStats.energy).c_str());
+    }
+    
+    // CRITICAL: Must use EndChild() here
+    ImGui::EndChild();
 }
 
 // Render game screen
 void Game::renderGameScreen() {
-    // Main game window
+    // Main game window setup
     ImGuiViewport* viewport = ImGui::GetMainViewport();
     ImGui::SetNextWindowPos(viewport->Pos);
     ImGui::SetNextWindowSize(viewport->Size);
     
-    ImGui::Begin("Game Screen", nullptr, 
+    bool mainWindowVisible = ImGui::Begin("Game Screen", nullptr, 
         ImGuiWindowFlags_NoDecoration | 
         ImGuiWindowFlags_NoMove | 
         ImGuiWindowFlags_NoSavedSettings |
         ImGuiWindowFlags_NoBackground);
     
-    // Background color
+    if (!mainWindowVisible) {
+        ImGui::End();
+        return;
+    }
+    
+    // Background
     ImDrawList* drawList = ImGui::GetWindowDrawList();
     ImVec2 windowPos = ImGui::GetWindowPos();
     ImVec2 windowSize = ImGui::GetWindowSize();
@@ -525,54 +651,61 @@ void Game::renderGameScreen() {
                            ImVec2(windowPos.x + windowSize.x, windowPos.y + windowSize.y), 
                            IM_COL32(15, 15, 25, 255));
     
-    // Main layout: Top bar, then left/right panels
+    // Top bar
     renderTopBar();
     
-    // Calculate available space after top bar
+    // Layout calculations
     float topBarHeight = 60;
     float bottomPanelHeight = 140;
-    float availableHeight = windowSize.y - topBarHeight - bottomPanelHeight - 20; // 20 for spacing
-    
-    // Split main area
+    float availableHeight = windowSize.y - topBarHeight - bottomPanelHeight - 20;
     float leftWidth = windowSize.x * 0.65f;
-    float rightWidth = windowSize.x * 0.35f - 10; // -10 for spacing
+    float rightWidth = windowSize.x * 0.35f - 10;
     
-    // Left panel (Scenario and Choices)
+    // ASCII Panel - FIXED: Call renderASCIIArt which handles its own BeginChild/EndChild
     ImGui::SetCursorPos(ImVec2(10, topBarHeight + 10));
-    ImGui::BeginChild("LeftPanel", ImVec2(leftWidth, availableHeight),
-                  true,
-                  ImGuiChildFlags_AlwaysUseWindowPadding);
-
-    renderScenarioPanel();
+    renderASCIIArt();
+    
+    // Scenario Panel
+    ImGui::SetCursorPos(ImVec2(10, topBarHeight + 170));
+    bool leftPanelVisible = ImGui::BeginChild("ScenarioPanel", ImVec2(leftWidth, availableHeight - 160), true);
+    if (leftPanelVisible) {
+        renderScenarioPanel();
+    }
     ImGui::EndChild();
     
-    // Right panel (Inventory and Stats)
+    // Stats Panel  
     ImGui::SetCursorPos(ImVec2(leftWidth + 20, topBarHeight + 10));
-    ImGui::BeginChild("RightPanel", ImVec2(rightWidth, availableHeight), true, 
-                     ImGuiChildFlags_AlwaysUseWindowPadding);
-    renderRightPanel();
+    bool rightPanelVisible = ImGui::BeginChild("StatsPanel", ImVec2(rightWidth, availableHeight), true);
+    if (rightPanelVisible) {
+        renderRightPanel();
+    }
     ImGui::EndChild();
     
-    // Bottom panel (Event Log)
+    // Event Log Panel
     ImGui::SetCursorPos(ImVec2(10, windowSize.y - bottomPanelHeight - 10));
-    ImGui::BeginChild("EventPanel", ImVec2(windowSize.x - 20, bottomPanelHeight), true, 
-                     ImGuiChildFlags_AlwaysUseWindowPadding);
-    renderEventLog();
+    bool eventPanelVisible = ImGui::BeginChild("EventPanel", ImVec2(windowSize.x - 20, bottomPanelHeight), true);
+    if (eventPanelVisible) {
+        renderEventLog();
+    }
     ImGui::EndChild();
     
+    // Main window end
     ImGui::End();
     
-    // Render popup windows if needed
-    if (showingInventory) {
-        renderInventoryWindow();
-    }
-    if (showingStats) {
-        renderStatsWindow();
-    }
+    // Popup windows (these handle their own Begin/End)
+    if (showingInventory) renderInventoryWindow();
+    if (showingStats) renderStatsWindow();
+    if (showingPackWindow) renderPackWindow();
+    if (showingActionQueueWindow) renderActionQueueWindow();
+    if (showingSaveLoadWindow) renderSaveLoadWindow();
 }
 
 // Render top bar with basic controls
 void Game::renderTopBar() {
+    int topBarHeight = 60;
+    int leftWidth = 400;      
+     static bool showingHelpWindow = false;
+    ImGui::SetCursorPos(ImVec2(10, topBarHeight + 10));
     ImDrawList* drawList = ImGui::GetWindowDrawList();
     ImVec2 windowPos = ImGui::GetWindowPos();
     ImVec2 windowSize = ImGui::GetWindowSize();
@@ -599,6 +732,7 @@ void Game::renderTopBar() {
     float totalWidth = (buttonWidth + buttonSpacing) * 5;
     float startX = windowSize.x - totalWidth - 20;
     
+    
     ImGui::SetCursorPos(ImVec2(startX, 15));
     
     ImGui::PushStyleColor(ImGuiCol_Button, IM_COL32(40, 40, 60, 255));
@@ -609,7 +743,29 @@ void Game::renderTopBar() {
     if (ImGui::Button("STATS", ImVec2(buttonWidth, 30))) {
         showingStats = !showingStats;
     }
+     ImGui::SameLine();
+    if (ImGui::Button("HELP", ImVec2(buttonWidth, 30))) {
+        // Show help window
+        showingHelpWindow = !showingHelpWindow;
+    }
     
+    ImGui::SameLine();
+    if (ImGui::Button("ACHIEVEMENTS", ImVec2(buttonWidth, 30))) {
+        showingAchievementsWindow = !showingAchievementsWindow;
+    }
+    
+    ImGui::SameLine();
+    // Sound toggle button
+    std::string soundBtn = soundEnabled ? "SOUND: ON" : "SOUND: OFF";
+    if (ImGui::Button(soundBtn.c_str(), ImVec2(buttonWidth, 30))) {
+        soundEnabled = !soundEnabled;
+        if (soundEnabled) {
+            soundSystem.setEnabled(true);
+            soundSystem.playHowl();
+        } else {
+            soundSystem.setEnabled(false);
+        }
+    }
     ImGui::SameLine();
     if (ImGui::Button("PACK", ImVec2(buttonWidth, 30))) {
         showingPackWindow = !showingPackWindow;
@@ -632,8 +788,6 @@ void Game::renderTopBar() {
     
     ImGui::PopStyleColor(4);
 }
-
-
 // Render scenario panel
 void Game::renderScenarioPanel() {
     if (!currentNode) {
@@ -694,7 +848,6 @@ void Game::renderScenarioPanel() {
             // Skip turn and restore some energy
             currentDay++;
             wolfStats.energy = std::min(100, wolfStats.energy + 20);
-            wolfStats.update();
             addEvent("You rested for a day. Energy restored.");
         }
     } else {
@@ -772,7 +925,7 @@ void Game::renderScenarioPanel() {
                         std::string statName;
                         ImVec4 color = ImVec4(1.0f, 1.0f, 1.0f, 1.0f);
                         
-                        switch (effect.type) {
+                        switch (effect.stat) {
                             case STAT_HEALTH: 
                                 statName = "Health"; 
                                 color = effect.value > 0 ? ImVec4(0.2f, 0.8f, 0.2f, 1.0f) : ImVec4(0.8f, 0.2f, 0.2f, 1.0f);
@@ -1189,7 +1342,7 @@ void Game::renderPackWindow() {
         
         auto members = wolfPack.getAllMembers();
         
-        ImGui::Text("Pack Size: %d/%d", wolfPack.getSize(), 8);
+        ImGui::Text("Pack Size: %d/%d", wolfPack.getPackSize(), 8);
         ImGui::Separator();
         
         if (members.empty()) {
@@ -1380,7 +1533,7 @@ bool Game::hasWolfInPack(const std::string& name) {
     return wolfPack.getMember(name) != nullptr;
 }
 void Game::feedPack() {
-    if (wolfPack.getSize() > 0) {
+    if (wolfPack.getPackSize() > 0) {
         int foodRequired = wolfPack.getFoodRequirement();
         
         // Check if we have enough food in inventory
@@ -1467,12 +1620,14 @@ void Game::startHunt() {
     if (actionQueue.addAction(huntAction)) {
         addEvent("Started hunting... (4 turns)");
         wolfStats.energy -= 15;
+        soundSystem.playHunt();
     } else {
         addEvent("Action queue is full!");
     }
 }
 
 void Game::processActionQueue() {
+    bool success = false;
     if (actionQueue.hasCurrentAction()) {
         actionQueue.processTurn();
         
@@ -1494,6 +1649,10 @@ void Game::processActionQueue() {
                     } else {
                         addEvent("Hunt failed. No prey found.");
                     }
+                    if (success) {
+                    achievementSystem.onHuntSuccess();
+                    soundSystem.playEat();
+                }
                     break;
                 }
                     

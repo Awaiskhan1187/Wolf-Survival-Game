@@ -273,6 +273,54 @@ libs/imgui/imgui_widgets.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/WolfSurvival.dir/build.make CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_widgets.cpp.s
 .PHONY : libs/imgui/imgui_widgets.cpp.s
 
+src/ASCIIArt.o: src/ASCIIArt.cpp.o
+.PHONY : src/ASCIIArt.o
+
+# target to build an object file
+src/ASCIIArt.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/WolfSurvival.dir/build.make CMakeFiles/WolfSurvival.dir/src/ASCIIArt.cpp.o
+.PHONY : src/ASCIIArt.cpp.o
+
+src/ASCIIArt.i: src/ASCIIArt.cpp.i
+.PHONY : src/ASCIIArt.i
+
+# target to preprocess a source file
+src/ASCIIArt.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/WolfSurvival.dir/build.make CMakeFiles/WolfSurvival.dir/src/ASCIIArt.cpp.i
+.PHONY : src/ASCIIArt.cpp.i
+
+src/ASCIIArt.s: src/ASCIIArt.cpp.s
+.PHONY : src/ASCIIArt.s
+
+# target to generate assembly for a file
+src/ASCIIArt.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/WolfSurvival.dir/build.make CMakeFiles/WolfSurvival.dir/src/ASCIIArt.cpp.s
+.PHONY : src/ASCIIArt.cpp.s
+
+src/AchievementSystem.o: src/AchievementSystem.cpp.o
+.PHONY : src/AchievementSystem.o
+
+# target to build an object file
+src/AchievementSystem.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/WolfSurvival.dir/build.make CMakeFiles/WolfSurvival.dir/src/AchievementSystem.cpp.o
+.PHONY : src/AchievementSystem.cpp.o
+
+src/AchievementSystem.i: src/AchievementSystem.cpp.i
+.PHONY : src/AchievementSystem.i
+
+# target to preprocess a source file
+src/AchievementSystem.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/WolfSurvival.dir/build.make CMakeFiles/WolfSurvival.dir/src/AchievementSystem.cpp.i
+.PHONY : src/AchievementSystem.cpp.i
+
+src/AchievementSystem.s: src/AchievementSystem.cpp.s
+.PHONY : src/AchievementSystem.s
+
+# target to generate assembly for a file
+src/AchievementSystem.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/WolfSurvival.dir/build.make CMakeFiles/WolfSurvival.dir/src/AchievementSystem.cpp.s
+.PHONY : src/AchievementSystem.cpp.s
+
 src/ActionQueue.o: src/ActionQueue.cpp.o
 .PHONY : src/ActionQueue.o
 
@@ -441,6 +489,30 @@ src/SaveSystem.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/WolfSurvival.dir/build.make CMakeFiles/WolfSurvival.dir/src/SaveSystem.cpp.s
 .PHONY : src/SaveSystem.cpp.s
 
+src/SoundSystem.o: src/SoundSystem.cpp.o
+.PHONY : src/SoundSystem.o
+
+# target to build an object file
+src/SoundSystem.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/WolfSurvival.dir/build.make CMakeFiles/WolfSurvival.dir/src/SoundSystem.cpp.o
+.PHONY : src/SoundSystem.cpp.o
+
+src/SoundSystem.i: src/SoundSystem.cpp.i
+.PHONY : src/SoundSystem.i
+
+# target to preprocess a source file
+src/SoundSystem.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/WolfSurvival.dir/build.make CMakeFiles/WolfSurvival.dir/src/SoundSystem.cpp.i
+.PHONY : src/SoundSystem.cpp.i
+
+src/SoundSystem.s: src/SoundSystem.cpp.s
+.PHONY : src/SoundSystem.s
+
+# target to generate assembly for a file
+src/SoundSystem.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/WolfSurvival.dir/build.make CMakeFiles/WolfSurvival.dir/src/SoundSystem.cpp.s
+.PHONY : src/SoundSystem.cpp.s
+
 src/main.o: src/main.cpp.o
 .PHONY : src/main.o
 
@@ -492,6 +564,12 @@ help:
 	@echo "... libs/imgui/imgui_widgets.o"
 	@echo "... libs/imgui/imgui_widgets.i"
 	@echo "... libs/imgui/imgui_widgets.s"
+	@echo "... src/ASCIIArt.o"
+	@echo "... src/ASCIIArt.i"
+	@echo "... src/ASCIIArt.s"
+	@echo "... src/AchievementSystem.o"
+	@echo "... src/AchievementSystem.i"
+	@echo "... src/AchievementSystem.s"
 	@echo "... src/ActionQueue.o"
 	@echo "... src/ActionQueue.i"
 	@echo "... src/ActionQueue.s"
@@ -513,6 +591,9 @@ help:
 	@echo "... src/SaveSystem.o"
 	@echo "... src/SaveSystem.i"
 	@echo "... src/SaveSystem.s"
+	@echo "... src/SoundSystem.o"
+	@echo "... src/SoundSystem.i"
+	@echo "... src/SoundSystem.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"

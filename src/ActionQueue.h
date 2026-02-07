@@ -1,10 +1,11 @@
-// src/ActionQueue.h
+// src/ActionQueue.h - FIXED VERSION
 #ifndef ACTIONQUEUE_H
 #define ACTIONQUEUE_H
 
 #include <string>
 #include <vector>
 #include <queue>
+#include <memory>
 
 enum class ActionType {
     HUNT,
@@ -17,8 +18,8 @@ enum class ActionType {
 struct GameAction {
     ActionType type;
     std::string description;
-    int duration; // Turns remaining
-    int progress; // Progress so far (0-100)
+    int duration;
+    int progress;
     std::vector<std::string> stages;
     
     GameAction(ActionType t, const std::string& desc, int dur, 
@@ -47,18 +48,26 @@ struct GameAction {
 class ActionQueue {
 private:
     std::queue<GameAction> actionQueue;
-    GameAction* currentAction;
+    std::unique_ptr<GameAction> currentAction; // FIXED: Use unique_ptr
     const int MAX_QUEUE_SIZE = 5;
     
 public:
     ActionQueue() : currentAction(nullptr) {}
     
+    // Rule of 5 for proper resource management
+    ~ActionQueue() = default;
+    ActionQueue(const ActionQueue&) = delete;
+    ActionQueue& operator=(const ActionQueue&) = delete;
+    ActionQueue(ActionQueue&&) = default;
+    ActionQueue& operator=(ActionQueue&&) = default;
+    
     bool addAction(const GameAction& action);
-    void processTurn(); // Advance current action
-    void completeCurrent(); // Mark current as complete
+    void processTurn();
+    void completeCurrent();
     
     // Getters
-    GameAction* getCurrentAction() { return currentAction; }
+    GameAction* getCurrentAction() { return currentAction.get(); }
+    const GameAction* getCurrentAction() const { return currentAction.get(); }
     bool hasCurrentAction() const { return currentAction != nullptr; }
     bool isEmpty() const { return actionQueue.empty() && !hasCurrentAction(); }
     bool isFull() const { return actionQueue.size() >= MAX_QUEUE_SIZE; }

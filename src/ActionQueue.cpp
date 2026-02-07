@@ -1,4 +1,4 @@
-// src/ActionQueue.cpp
+// src/ActionQueue.cpp - FIXED VERSION
 #include "ActionQueue.h"
 #include <iostream>
 
@@ -13,19 +13,18 @@ bool ActionQueue::addAction(const GameAction& action) {
 
 void ActionQueue::processTurn() {
     if (!hasCurrentAction() && !actionQueue.empty()) {
-        currentAction = new GameAction(actionQueue.front());
+        currentAction = std::make_unique<GameAction>(actionQueue.front());
         actionQueue.pop();
     }
     
     if (currentAction) {
         currentAction->advance();
         if (currentAction->isComplete()) {
-            delete currentAction;
-            currentAction = nullptr;
+            currentAction.reset(); // FIXED: Use reset() instead of delete
             
             // Get next action if available
             if (!actionQueue.empty()) {
-                currentAction = new GameAction(actionQueue.front());
+                currentAction = std::make_unique<GameAction>(actionQueue.front());
                 actionQueue.pop();
             }
         }
@@ -34,11 +33,10 @@ void ActionQueue::processTurn() {
 
 void ActionQueue::completeCurrent() {
     if (currentAction) {
-        delete currentAction;
-        currentAction = nullptr;
+        currentAction.reset(); // FIXED: Use reset() instead of delete
         
         if (!actionQueue.empty()) {
-            currentAction = new GameAction(actionQueue.front());
+            currentAction = std::make_unique<GameAction>(actionQueue.front());
             actionQueue.pop();
         }
     }
@@ -135,8 +133,5 @@ void ActionQueue::clear() {
     while (!actionQueue.empty()) {
         actionQueue.pop();
     }
-    if (currentAction) {
-        delete currentAction;
-        currentAction = nullptr;
-    }
+    currentAction.reset(); // FIXED: Use reset() instead of delete
 }
