@@ -1,0 +1,3 @@
+/home/dev/wolf-game/build/CMakeFiles/WolfSurvival.dir
+/home/dev/wolf-game/build/CMakeFiles/edit_cache.dir
+/home/dev/wolf-game/build/CMakeFiles/rebuild_cache.dir
