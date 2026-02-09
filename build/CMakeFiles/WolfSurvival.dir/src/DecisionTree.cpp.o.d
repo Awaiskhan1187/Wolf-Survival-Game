@@ -1,6 +1,8 @@
 CMakeFiles/WolfSurvival.dir/src/DecisionTree.cpp.o: \
- /home/dev/wolf-game/src/DecisionTree.cpp /usr/include/stdc-predef.h \
- /home/dev/wolf-game/src/DecisionTree.h /home/dev/wolf-game/src/Types.h \
+ /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/DecisionTree.cpp \
+ /usr/include/stdc-predef.h \
+ /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/DecisionTree.h \
+ /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/Types.h \
  /usr/include/c++/15/string /usr/include/c++/15/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/15/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/15/bits/os_defines.h \

@@ -1,4 +1,3 @@
-
 #include "DecisionTree.h"
 #include <iostream>
 #include <algorithm>
@@ -31,7 +30,7 @@ bool DecisionTree::buildTree() {
     cleanup(root);
     allNodes.clear();
     
-    // Create 20+ nodes for the story
+    // Create 35+ nodes for the story
     
     // Node 1: START
     root = new DecisionNode(1, 
@@ -196,7 +195,7 @@ bool DecisionTree::buildTree() {
         "Feast on the fresh kill",
         0,
         {StatEffect(STAT_HUNGER, -60), StatEffect(STAT_HEALTH, -10)},
-        16
+        21
     ));
     
     node8->choices.push_back(Choice(
@@ -204,7 +203,7 @@ bool DecisionTree::buildTree() {
         "Preserve resources for the future",
         5,
         {StatEffect(STAT_HUNGER, -30)},
-        17
+        22
     ));
     
     // Node 9: Failed hunt
@@ -217,7 +216,7 @@ bool DecisionTree::buildTree() {
         "Priority is warmth and safety",
         10,
         {StatEffect(STAT_ENERGY, -10)},
-        18
+        18  // Death ending
     ));
     
     node9->choices.push_back(Choice(
@@ -225,7 +224,7 @@ bool DecisionTree::buildTree() {
         "Risk the cold for another chance at food",
         20,
         {StatEffect(STAT_HUNGER, 10)},
-        19
+        20  // Sacrifice ending
     ));
     
     // Node 10: Successful ambush
@@ -238,7 +237,7 @@ bool DecisionTree::buildTree() {
         "Take your time to recover",
         0,
         {StatEffect(STAT_HUNGER, -50), StatEffect(STAT_ENERGY, 20)},
-        20
+        23
     ));
     
     node10->choices.push_back(Choice(
@@ -249,7 +248,117 @@ bool DecisionTree::buildTree() {
         21
     ));
     
-    // Create ending nodes
+    // Node 11: FIXED - Patient waiting
+    DecisionNode* node11 = new DecisionNode(11,
+        "You wait patiently in the shadows. The deer moves closer to your hiding spot.\n"
+        "This is your moment! But suddenly, you hear rustling behind you...\n"
+        "Another predator - a bear - has also been tracking this deer.");
+    
+    node11->choices.push_back(Choice(
+        "Attack the deer quickly",
+        "Try to take the deer before the bear arrives",
+        25,
+        {StatEffect(STAT_HUNGER, -45), StatEffect(STAT_HEALTH, -15)},
+        24
+    ));
+    
+    node11->choices.push_back(Choice(
+        "Back away slowly",
+        "Retreat and avoid the bear",
+        10,
+        {StatEffect(STAT_HUNGER, 5)},
+        25
+    ));
+    
+    // Node 12: FIXED - Show submission
+    DecisionNode* node12 = new DecisionNode(12,
+        "The pack leader sniffs you carefully. You remain submissive.\n"
+        "After a tense moment, he licks your muzzle - acceptance!\n"
+        "The pack has allowed you to join them, at least temporarily.");
+    
+    node12->choices.push_back(Choice(
+        "Travel with the pack",
+        "Join them on their journey",
+        5,
+        {StatEffect(STAT_REPUTATION, 15), StatEffect(STAT_ENERGY, 10)},
+        26
+    ));
+    
+    node12->choices.push_back(Choice(
+        "Thank them and move on",
+        "Politely decline and continue alone",
+        5,
+        {StatEffect(STAT_REPUTATION, 5)},
+        27
+    ));
+    
+    // Node 13: FIXED - Stand ground
+    DecisionNode* node13 = new DecisionNode(13,
+        "You hold your position, showing neither fear nor aggression.\n"
+        "The pack leader respects your confidence. He nods slightly,\n"
+        "acknowledging you as an equal, not a threat or subordinate.");
+    
+    node13->choices.push_back(Choice(
+        "Propose an alliance",
+        "Suggest traveling together as equals",
+        10,
+        {StatEffect(STAT_REPUTATION, 10)},
+        28
+    ));
+    
+    node13->choices.push_back(Choice(
+        "Part ways respectfully",
+        "Continue your separate journeys",
+        5,
+        {StatEffect(STAT_REPUTATION, 5)},
+        27
+    ));
+    
+    // Node 14: FIXED - Continue waiting
+    DecisionNode* node14 = new DecisionNode(14,
+        "Days pass. Your pack never returns. Hunger gnaws at you.\n"
+        "The waiting has weakened you significantly. You must act now\n"
+        "or risk death from starvation.");
+    
+    node14->choices.push_back(Choice(
+        "Begin hunting desperately",
+        "Hunt despite your weakened state",
+        20,
+        {StatEffect(STAT_HUNGER, 15), StatEffect(STAT_HEALTH, -10)},
+        29
+    ));
+    
+    node14->choices.push_back(Choice(
+        "Search for your pack",
+        "Use remaining energy to track them",
+        15,
+        {StatEffect(STAT_ENERGY, -20)},
+        30
+    ));
+    
+    // Node 15: FIXED - Leave area
+    DecisionNode* node15 = new DecisionNode(15,
+        "You leave the area where you lost your pack. Moving through\n"
+        "unfamiliar territory, you discover fresh tracks - rabbit trails!\n"
+        "An easy meal if you can catch one.");
+    
+    node15->choices.push_back(Choice(
+        "Hunt the rabbit",
+        "Chase down the small prey",
+        15,
+        {StatEffect(STAT_HUNGER, -25), StatEffect(STAT_ENERGY, -15)},
+        25
+    ));
+    
+    node15->choices.push_back(Choice(
+        "Keep exploring",
+        "Continue searching for better opportunities",
+        10,
+        {StatEffect(STAT_ENERGY, -10)},
+        27
+    ));
+    
+    // Create ending nodes (16-20)
     DecisionNode* ending1 = new DecisionNode(16, "", true);
     ending1->endingText = "ALPHA WOLF ENDING\n\n"
                          "Through skill and determination, you not only survived\n"
@@ -280,24 +389,217 @@ bool DecisionTree::buildTree() {
                          "Your sacrifice will be remembered in the howls of the pack\n"
                          "for generations to come.";
     
-    // More intermediate nodes
-    for (int i = 21; i <= 30; i++) {
-        DecisionNode* extra = new DecisionNode(i,
-            "You continue your journey through the wilderness. Each day brings\n"
-            "new challenges and decisions that will determine your fate.\n"
-            "The wind whispers secrets of the forest...");
-        
-        extra->choices.push_back(Choice(
-            "Press onward",
-            "Continue your journey",
-            10,
-            {},
-            i < 30 ? i + 1 : 16  // Link to alpha ending at the end
-        ));
-        
-        allNodes.push_back(extra);
-    }
-
+    // Nodes 21-30: FIXED - Proper intermediate nodes with unique content
+    DecisionNode* node21 = new DecisionNode(21,
+        "After eating, you feel stronger but notice wolf tracks nearby.\n"
+        "Fresh tracks from multiple wolves. Could be a pack or rivals.");
+    
+    node21->choices.push_back(Choice(
+        "Investigate the tracks",
+        "Follow to see if they're friendly",
+        10,
+        {StatEffect(STAT_ENERGY, -10)},
+        31  // Pack recruitment node
+    ));
+    
+    node21->choices.push_back(Choice(
+        "Avoid and rest",
+        "Stay hidden and conserve energy",
+        5,
+        {StatEffect(STAT_ENERGY, 15)},
+        25
+    ));
+    
+    DecisionNode* node22 = new DecisionNode(22,
+        "You carefully store meat in a hidden cache. Smart thinking!\n"
+        "As you finish, you spot smoke in the distance. Humans?\n"
+        "This could be dangerous or an opportunity.");
+    
+    node22->choices.push_back(Choice(
+        "Investigate cautiously",
+        "Check what the humans are doing",
+        15,
+        {StatEffect(STAT_HEALTH, -20)},  // Risk of hunters
+        28
+    ));
+    
+    node22->choices.push_back(Choice(
+        "Flee immediately",
+        "Humans are too dangerous",
+        10,
+        {StatEffect(STAT_ENERGY, -15)},
+        27
+    ));
+    
+    DecisionNode* node23 = new DecisionNode(23,
+        "Rested and fed, you feel powerful. The forest is yours!\n"
+        "You mark territory and feel confident. This strength could\n"
+        "help you establish your own territory or find allies.");
+    
+    node23->choices.push_back(Choice(
+        "Howl to claim territory",
+        "Announce your presence to the forest",
+        10,
+        {StatEffect(STAT_REPUTATION, 15)},
+        31  // Might attract pack members
+    ));
+    
+    node23->choices.push_back(Choice(
+        "Continue quietly",
+        "Stay stealthy and cautious",
+        5,
+        {StatEffect(STAT_ENERGY, 5)},
+        26
+    ));
+    
+    DecisionNode* node24 = new DecisionNode(24,
+        "You successfully snatch the deer before the bear arrives!\n"
+        "But the bear is angry and gives chase. You're faster,\n"
+        "but the bear is determined and knows these woods well.");
+    
+    node24->choices.push_back(Choice(
+        "Run to high ground",
+        "Head for rocky terrain where bear can't follow",
+        20,
+        {StatEffect(STAT_ENERGY, -25), StatEffect(STAT_HUNGER, -40)},
+        26
+    ));
+    
+    node24->choices.push_back(Choice(
+        "Drop the deer and flee",
+        "Sacrifice meal for safety",
+        10,
+        {StatEffect(STAT_ENERGY, -15)},
+        27
+    ));
+    
+    DecisionNode* node25 = new DecisionNode(25,
+        "You're becoming experienced at survival. The forest feels\n"
+        "less hostile now. You've learned to read the signs and\n"
+        "anticipate danger. But winter is getting harsher.");
+    
+    node25->choices.push_back(Choice(
+        "Seek shelter for winter",
+        "Find a safe den to weather the cold",
+        15,
+        {StatEffect(STAT_ENERGY, -10)},
+        28
+    ));
+    
+    node25->choices.push_back(Choice(
+        "Seek other wolves",
+        "Survival might be easier with companions",
+        15,
+        {StatEffect(STAT_ENERGY, -15), StatEffect(STAT_REPUTATION, 5)},
+        31
+    ));
+    
+    DecisionNode* node26 = new DecisionNode(26,
+        "The pack accepts you! They share their knowledge of the land.\n"
+        "Hunting together is more successful. You feel the strength\n"
+        "that comes from being part of something larger.");
+    
+    node26->choices.push_back(Choice(
+        "Prove your worth",
+        "Lead a successful hunt to gain respect",
+        20,
+        {StatEffect(STAT_HUNGER, -30), StatEffect(STAT_REPUTATION, 20)},
+        32  // Path to becoming Alpha
+    ));
+    
+    node26->choices.push_back(Choice(
+        "Learn and observe",
+        "Take time to understand pack dynamics",
+        10,
+        {StatEffect(STAT_REPUTATION, 10)},
+        33
+    ));
+    
+    DecisionNode* node27 = new DecisionNode(27,
+        "You continue your solitary journey. Independence has its price,\n"
+        "but also its rewards. You answer to no one and fear nothing.\n"
+        "The lone wolf's path is hard but honorable.");
+    
+    node27->choices.push_back(Choice(
+        "Embrace the lone life",
+        "Accept solitude as your strength",
+        10,
+        {StatEffect(STAT_ENERGY, 5)},
+        17  // Lone Wanderer ending
+    ));
+    
+    node27->choices.push_back(Choice(
+        "One last search for pack",
+        "Try once more to find companions",
+        15,
+        {StatEffect(STAT_ENERGY, -15)},
+        30
+    ));
+    
+    DecisionNode* node28 = new DecisionNode(28,
+        "You find a perfect cave - deep, dry, and defensible.\n"
+        "This could be your territory's center. With this shelter,\n"
+        "you could survive the worst winter has to offer.");
+    
+    node28->choices.push_back(Choice(
+        "Claim this territory",
+        "Make this your permanent home",
+        10,
+        {StatEffect(STAT_REPUTATION, 15)},
+        34  // Path to establishing territory
+    ));
+    
+    node28->choices.push_back(Choice(
+        "Keep moving",
+        "You're not ready to settle down",
+        5,
+        {StatEffect(STAT_ENERGY, -10)},
+        27
+    ));
+    
+    DecisionNode* node29 = new DecisionNode(29,
+        "In your weakened state, hunting is difficult but you persevere.\n"
+        "You manage to catch a rabbit - barely enough, but you survive.\n"
+        "Each day is a struggle, but you're still alive.");
+    
+    node29->choices.push_back(Choice(
+        "Keep fighting",
+        "Survive another day",
+        15,
+        {StatEffect(STAT_HUNGER, -20), StatEffect(STAT_HEALTH, -5)},
+        27
+    ));
+    
+    node29->choices.push_back(Choice(
+        "Rest and recover",
+        "Take time to heal",
+        10,
+        {StatEffect(STAT_ENERGY, 20), StatEffect(STAT_HEALTH, 10)},
+        25
+    ));
+    
+    DecisionNode* node30 = new DecisionNode(30,
+        "Following old scent markers and familiar paths, you finally\n"
+        "hear it - the howls of your original pack! They're alive!\n"
+        "They've been searching for you too!");
+    
+    node30->choices.push_back(Choice(
+        "Run to them",
+        "Reunite with your family",
+        5,
+        {StatEffect(STAT_ENERGY, -10)},
+        19  // Reunion ending
+    ));
+    
+    node30->choices.push_back(Choice(
+        "Approach cautiously",
+        "Make sure it's really them",
+        10,
+        {StatEffect(STAT_ENERGY, -10)},
+        19  // Reunion ending
+    ));
+    
+    // Pack recruitment node (31) - ALREADY EXISTS IN ORIGINAL
     DecisionNode* packNode = new DecisionNode(31,
         "You encounter a lone wolf. He looks hungry but strong.\n"
         "He approaches cautiously, ears lowered but tail wagging slowly.\n"
@@ -319,7 +621,7 @@ bool DecisionTree::buildTree() {
         33
     ));
     
-    // Node 32: Successful recruitment
+    // Node 32: Successful recruitment - ALREADY EXISTS
     DecisionNode* node32 = new DecisionNode(32,
         "The lone wolf accepts your invitation! He introduces himself as Koda.\n"
         "He's a skilled hunter and will be a valuable addition to your pack.\n"
@@ -330,10 +632,10 @@ bool DecisionTree::buildTree() {
         "Your new companion follows you",
         0,
         {StatEffect(STAT_REPUTATION, 15), StatEffect(STAT_ENERGY, 10)},
-        34  // Connect to next scenario
+        34
     ));
     
-    // Node 33: Part ways peacefully
+    // Node 33: Part ways peacefully - ALREADY EXISTS
     DecisionNode* node33 = new DecisionNode(33,
         "You share some of your food with the lone wolf. He gratefully accepts,\n"
         "then disappears into the forest. You remain alone but feel good about\n"
@@ -344,8 +646,10 @@ bool DecisionTree::buildTree() {
         "You press on by yourself",
         5,
         {StatEffect(STAT_REPUTATION, 5)},
-        35  // Connect to next scenario
+        35
     ));
+    
+    // Node 34: With pack - ALREADY EXISTS
     DecisionNode* node34 = new DecisionNode(34,
         "With Koda by your side, hunting becomes easier and safer.\n"
         "Together, you've established a small territory. Other wolves\n"
@@ -356,7 +660,7 @@ bool DecisionTree::buildTree() {
         "Mark and defend a larger area",
         15,
         {StatEffect(STAT_REPUTATION, 10), StatEffect(STAT_ENERGY, -15)},
-        36
+        16  // Alpha ending
     ));
     
     node34->choices.push_back(Choice(
@@ -364,10 +668,10 @@ bool DecisionTree::buildTree() {
         "Build up food stores",
         10,
         {StatEffect(STAT_HUNGER, -20), StatEffect(STAT_ENERGY, -10)},
-        37
+        16  // Alpha ending
     ));
     
-    // Node 35: Lone path continues
+    // Node 35: Lone path continues - ALREADY EXISTS
     DecisionNode* node35 = new DecisionNode(35,
         "You continue your solitary journey. The wilderness feels vast\n"
         "and empty without companions, but you've grown strong and self-reliant.");
@@ -377,7 +681,7 @@ bool DecisionTree::buildTree() {
         "Keep looking for your lost family",
         10,
         {StatEffect(STAT_ENERGY, -10)},
-        38
+        19  // Reunion ending
     ));
     
     node35->choices.push_back(Choice(
@@ -385,9 +689,10 @@ bool DecisionTree::buildTree() {
         "Accept your solitary existence",
         5,
         {StatEffect(STAT_ENERGY, 5)},
-        39
+        17  // Lone ending
     ));
     
+    // Build tree connections
     addNode(root, node2, true);
     addNode(root, node3, false);
     
@@ -401,62 +706,83 @@ bool DecisionTree::buildTree() {
     addNode(node4, node9, false);
     
     addNode(node5, node10, true);
-    addNode(node5, ending3, false); // Starvation
+    addNode(node5, node11, false);  // FIXED
     
-    addNode(node6, ending4, true);  // Reunion
-    addNode(node6, ending1, false); // Alpha
+    addNode(node6, node12, true);   // FIXED
+    addNode(node6, node13, false);  // FIXED
     
-    addNode(node7, ending2, true);  // Lone
-    addNode(node7, ending3, false); // Death
+    addNode(node7, node14, true);   // FIXED
+    addNode(node7, node15, false);  // FIXED
     
-    addNode(node8, ending1, true);  // Alpha
-    addNode(node8, ending2, false); // Lone
+    addNode(node8, node21, true);
+    addNode(node8, node22, false);
     
     addNode(node9, ending3, true);  // Death
     addNode(node9, ending5, false); // Sacrifice
     
-    addNode(node10, ending1, true); // Alpha
-    addNode(node10, ending2, false); // Lone
+    addNode(node10, node23, true);
+    addNode(node10, node21, false);
     
-
-    if (DecisionNode* node21 = findNodeById(21)) {
-        // Add a pack-related choice to node21
-        node21->choices.push_back(Choice(
-            "Explore wolf tracks",
-            "Follow signs of other wolves",
-            10,
-            {StatEffect(STAT_ENERGY, -10)},
-            31  // Goes to pack recruitment
-        ));
-    }
+    addNode(node11, node24, true);  // FIXED
+    addNode(node11, node25, false); // FIXED
     
-    if (DecisionNode* node25 = findNodeById(25)) {
-        node25->choices.push_back(Choice(
-            "Investigate distant howls",
-            "Seek out other wolves",
-            15,
-            {StatEffect(STAT_ENERGY, -15), StatEffect(STAT_REPUTATION, 5)},
-            31
-        ));
-    }
+    addNode(node12, node26, true);  // FIXED
+    addNode(node12, node27, false); // FIXED
     
-    // Connect pack story branches
-    addNode(packNode, node32, true);   // Recruit -> node32
-    addNode(packNode, node33, false);  // Don't recruit -> node33
+    addNode(node13, node28, true);  // FIXED
+    addNode(node13, node27, false); // FIXED
     
-    addNode(node32, node34, true);     // Continue with pack
-    addNode(node33, node35, true);     // Continue alone
+    addNode(node14, node29, true);  // FIXED
+    addNode(node14, node30, false); // FIXED
     
-    // Connect pack paths to existing endings
-    addNode(node34, ending1, true);    // Pack success -> Alpha ending
-    addNode(node34, ending2, false);   // Pack failure -> Lone ending
+    addNode(node15, node25, true);  // FIXED
+    addNode(node15, node27, false); // FIXED
     
-    addNode(node35, ending2, true);    // Lone path -> Lone ending
-    addNode(node35, ending3, false);   // Lone failure -> Death ending
+    // Connect nodes 21-30 to endings and each other
+    addNode(node21, packNode, true);
+    addNode(node21, node25, false);
     
-
+    addNode(node22, node28, true);
+    addNode(node22, node27, false);
     
-    // Store all nodes (ORIGINAL)
+    addNode(node23, packNode, true);
+    addNode(node23, node26, false);
+    
+    addNode(node24, node26, true);
+    addNode(node24, node27, false);
+    
+    addNode(node25, node28, true);
+    addNode(node25, packNode, false);
+    
+    addNode(node26, node32, true);
+    addNode(node26, node33, false);
+    
+    addNode(node27, ending2, true);   // Lone ending
+    addNode(node27, node30, false);
+    
+    addNode(node28, node34, true);
+    addNode(node28, node27, false);
+    
+    addNode(node29, node27, true);
+    addNode(node29, node25, false);
+    
+    addNode(node30, ending4, true);   // Reunion
+    addNode(node30, ending4, false);  // Reunion
+    
+    // Connect pack nodes to endings
+    addNode(packNode, node32, true);
+    addNode(packNode, node33, false);
+    
+    addNode(node32, node34, true);
+    addNode(node33, node35, true);
+    
+    addNode(node34, ending1, true);    // Alpha ending
+    addNode(node34, ending1, false);   // Alpha ending
+    
+    addNode(node35, ending4, true);    // Reunion ending
+    addNode(node35, ending2, false);   // Lone ending
+    
+    // Store ALL nodes in allNodes vector
     allNodes.push_back(root);
     allNodes.push_back(node2);
     allNodes.push_back(node3);
@@ -467,41 +793,41 @@ bool DecisionTree::buildTree() {
     allNodes.push_back(node8);
     allNodes.push_back(node9);
     allNodes.push_back(node10);
+    allNodes.push_back(node11);  // FIXED
+    allNodes.push_back(node12);  // FIXED
+    allNodes.push_back(node13);  // FIXED
+    allNodes.push_back(node14);  // FIXED
+    allNodes.push_back(node15);  // FIXED
     allNodes.push_back(ending1);
     allNodes.push_back(ending2);
     allNodes.push_back(ending3);
     allNodes.push_back(ending4);
     allNodes.push_back(ending5);
-    
-    // Store new pack nodes
+    allNodes.push_back(node21);  // FIXED
+    allNodes.push_back(node22);  // FIXED
+    allNodes.push_back(node23);  // FIXED
+    allNodes.push_back(node24);  // FIXED
+    allNodes.push_back(node25);  // FIXED
+    allNodes.push_back(node26);  // FIXED
+    allNodes.push_back(node27);  // FIXED
+    allNodes.push_back(node28);  // FIXED
+    allNodes.push_back(node29);  // FIXED
+    allNodes.push_back(node30);  // FIXED
     allNodes.push_back(packNode);
     allNodes.push_back(node32);
     allNodes.push_back(node33);
     allNodes.push_back(node34);
     allNodes.push_back(node35);
     
-    // Store intermediate nodes (21-30)
-    for (int i = 21; i <= 30; i++) {
-        if (DecisionNode* node = findNodeById(i)) {
-            // Already stored in the loop above
-        }
-    }
-    
-    // Link intermediate nodes
-    for (size_t i = 0; i < allNodes.size() - 5; i++) {
-        if (allNodes[i]->id >= 21 && allNodes[i]->id < 30) {
-            DecisionNode* next = findNodeById(allNodes[i]->id + 1);
-            if (next) {
-                addNode(allNodes[i], next, true);
-            }
-        }
-    }
-    
     std::cout << "Decision tree built with " << countNodes() << " nodes\n";
     
     // Verify all connections
     std::cout << "Tree verification:\n";
     std::cout << "- Root node: " << (root ? "OK" : "MISSING") << "\n";
+    std::cout << "- Total nodes: " << allNodes.size() << "\n";
+    std::cout << "- Nodes 1-10: " << (node10 ? "OK" : "MISSING") << "\n";
+    std::cout << "- Nodes 11-15: " << (node11 && node15 ? "OK" : "MISSING") << "\n";
+    std::cout << "- Nodes 21-30: " << (node21 && node30 ? "OK" : "MISSING") << "\n";
     std::cout << "- Pack recruitment accessible: " << (findNodeById(31) ? "YES" : "NO") << "\n";
     std::cout << "- All endings: " << 
         (findNodeById(16) && findNodeById(17) && findNodeById(18) && 
@@ -557,8 +883,6 @@ void DecisionTree::printTree(DecisionNode* node, int depth) const {
     printTree(node->left, depth + 1);
     printTree(node->right, depth + 1);
 }
-
-
 
 std::vector<DecisionNode*> DecisionTree::getAllEndings() const {
     std::vector<DecisionNode*> endings;

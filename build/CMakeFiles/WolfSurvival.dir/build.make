@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/dev/wolf-game
+CMAKE_SOURCE_DIR = /home/dev/Wolf_Survival_game/Wolf-Survival-Game
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/dev/wolf-game/build
+CMAKE_BINARY_DIR = /home/dev/Wolf_Survival_game/Wolf-Survival-Game/build
 
 # Include any dependencies generated for this target.
 include CMakeFiles/WolfSurvival.dir/depend.make
@@ -73,242 +73,242 @@ CMakeFiles/WolfSurvival.dir/codegen:
 .PHONY : CMakeFiles/WolfSurvival.dir/codegen
 
 CMakeFiles/WolfSurvival.dir/src/main.cpp.o: CMakeFiles/WolfSurvival.dir/flags.make
-CMakeFiles/WolfSurvival.dir/src/main.cpp.o: /home/dev/wolf-game/src/main.cpp
+CMakeFiles/WolfSurvival.dir/src/main.cpp.o: /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/main.cpp
 CMakeFiles/WolfSurvival.dir/src/main.cpp.o: CMakeFiles/WolfSurvival.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/wolf-game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/WolfSurvival.dir/src/main.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/src/main.cpp.o -MF CMakeFiles/WolfSurvival.dir/src/main.cpp.o.d -o CMakeFiles/WolfSurvival.dir/src/main.cpp.o -c /home/dev/wolf-game/src/main.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/Wolf_Survival_game/Wolf-Survival-Game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/WolfSurvival.dir/src/main.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/src/main.cpp.o -MF CMakeFiles/WolfSurvival.dir/src/main.cpp.o.d -o CMakeFiles/WolfSurvival.dir/src/main.cpp.o -c /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/main.cpp
 
 CMakeFiles/WolfSurvival.dir/src/main.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/WolfSurvival.dir/src/main.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/wolf-game/src/main.cpp > CMakeFiles/WolfSurvival.dir/src/main.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/main.cpp > CMakeFiles/WolfSurvival.dir/src/main.cpp.i
 
 CMakeFiles/WolfSurvival.dir/src/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/WolfSurvival.dir/src/main.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/wolf-game/src/main.cpp -o CMakeFiles/WolfSurvival.dir/src/main.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/main.cpp -o CMakeFiles/WolfSurvival.dir/src/main.cpp.s
 
 CMakeFiles/WolfSurvival.dir/src/Game.cpp.o: CMakeFiles/WolfSurvival.dir/flags.make
-CMakeFiles/WolfSurvival.dir/src/Game.cpp.o: /home/dev/wolf-game/src/Game.cpp
+CMakeFiles/WolfSurvival.dir/src/Game.cpp.o: /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/Game.cpp
 CMakeFiles/WolfSurvival.dir/src/Game.cpp.o: CMakeFiles/WolfSurvival.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/wolf-game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/WolfSurvival.dir/src/Game.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/src/Game.cpp.o -MF CMakeFiles/WolfSurvival.dir/src/Game.cpp.o.d -o CMakeFiles/WolfSurvival.dir/src/Game.cpp.o -c /home/dev/wolf-game/src/Game.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/Wolf_Survival_game/Wolf-Survival-Game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/WolfSurvival.dir/src/Game.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/src/Game.cpp.o -MF CMakeFiles/WolfSurvival.dir/src/Game.cpp.o.d -o CMakeFiles/WolfSurvival.dir/src/Game.cpp.o -c /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/Game.cpp
 
 CMakeFiles/WolfSurvival.dir/src/Game.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/WolfSurvival.dir/src/Game.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/wolf-game/src/Game.cpp > CMakeFiles/WolfSurvival.dir/src/Game.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/Game.cpp > CMakeFiles/WolfSurvival.dir/src/Game.cpp.i
 
 CMakeFiles/WolfSurvival.dir/src/Game.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/WolfSurvival.dir/src/Game.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/wolf-game/src/Game.cpp -o CMakeFiles/WolfSurvival.dir/src/Game.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/Game.cpp -o CMakeFiles/WolfSurvival.dir/src/Game.cpp.s
 
 CMakeFiles/WolfSurvival.dir/src/DecisionTree.cpp.o: CMakeFiles/WolfSurvival.dir/flags.make
-CMakeFiles/WolfSurvival.dir/src/DecisionTree.cpp.o: /home/dev/wolf-game/src/DecisionTree.cpp
+CMakeFiles/WolfSurvival.dir/src/DecisionTree.cpp.o: /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/DecisionTree.cpp
 CMakeFiles/WolfSurvival.dir/src/DecisionTree.cpp.o: CMakeFiles/WolfSurvival.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/wolf-game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/WolfSurvival.dir/src/DecisionTree.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/src/DecisionTree.cpp.o -MF CMakeFiles/WolfSurvival.dir/src/DecisionTree.cpp.o.d -o CMakeFiles/WolfSurvival.dir/src/DecisionTree.cpp.o -c /home/dev/wolf-game/src/DecisionTree.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/Wolf_Survival_game/Wolf-Survival-Game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/WolfSurvival.dir/src/DecisionTree.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/src/DecisionTree.cpp.o -MF CMakeFiles/WolfSurvival.dir/src/DecisionTree.cpp.o.d -o CMakeFiles/WolfSurvival.dir/src/DecisionTree.cpp.o -c /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/DecisionTree.cpp
 
 CMakeFiles/WolfSurvival.dir/src/DecisionTree.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/WolfSurvival.dir/src/DecisionTree.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/wolf-game/src/DecisionTree.cpp > CMakeFiles/WolfSurvival.dir/src/DecisionTree.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/DecisionTree.cpp > CMakeFiles/WolfSurvival.dir/src/DecisionTree.cpp.i
 
 CMakeFiles/WolfSurvival.dir/src/DecisionTree.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/WolfSurvival.dir/src/DecisionTree.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/wolf-game/src/DecisionTree.cpp -o CMakeFiles/WolfSurvival.dir/src/DecisionTree.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/DecisionTree.cpp -o CMakeFiles/WolfSurvival.dir/src/DecisionTree.cpp.s
 
 CMakeFiles/WolfSurvival.dir/src/EventSystem.cpp.o: CMakeFiles/WolfSurvival.dir/flags.make
-CMakeFiles/WolfSurvival.dir/src/EventSystem.cpp.o: /home/dev/wolf-game/src/EventSystem.cpp
+CMakeFiles/WolfSurvival.dir/src/EventSystem.cpp.o: /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/EventSystem.cpp
 CMakeFiles/WolfSurvival.dir/src/EventSystem.cpp.o: CMakeFiles/WolfSurvival.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/wolf-game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/WolfSurvival.dir/src/EventSystem.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/src/EventSystem.cpp.o -MF CMakeFiles/WolfSurvival.dir/src/EventSystem.cpp.o.d -o CMakeFiles/WolfSurvival.dir/src/EventSystem.cpp.o -c /home/dev/wolf-game/src/EventSystem.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/Wolf_Survival_game/Wolf-Survival-Game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/WolfSurvival.dir/src/EventSystem.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/src/EventSystem.cpp.o -MF CMakeFiles/WolfSurvival.dir/src/EventSystem.cpp.o.d -o CMakeFiles/WolfSurvival.dir/src/EventSystem.cpp.o -c /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/EventSystem.cpp
 
 CMakeFiles/WolfSurvival.dir/src/EventSystem.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/WolfSurvival.dir/src/EventSystem.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/wolf-game/src/EventSystem.cpp > CMakeFiles/WolfSurvival.dir/src/EventSystem.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/EventSystem.cpp > CMakeFiles/WolfSurvival.dir/src/EventSystem.cpp.i
 
 CMakeFiles/WolfSurvival.dir/src/EventSystem.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/WolfSurvival.dir/src/EventSystem.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/wolf-game/src/EventSystem.cpp -o CMakeFiles/WolfSurvival.dir/src/EventSystem.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/EventSystem.cpp -o CMakeFiles/WolfSurvival.dir/src/EventSystem.cpp.s
 
 CMakeFiles/WolfSurvival.dir/src/Inventory.cpp.o: CMakeFiles/WolfSurvival.dir/flags.make
-CMakeFiles/WolfSurvival.dir/src/Inventory.cpp.o: /home/dev/wolf-game/src/Inventory.cpp
+CMakeFiles/WolfSurvival.dir/src/Inventory.cpp.o: /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/Inventory.cpp
 CMakeFiles/WolfSurvival.dir/src/Inventory.cpp.o: CMakeFiles/WolfSurvival.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/wolf-game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/WolfSurvival.dir/src/Inventory.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/src/Inventory.cpp.o -MF CMakeFiles/WolfSurvival.dir/src/Inventory.cpp.o.d -o CMakeFiles/WolfSurvival.dir/src/Inventory.cpp.o -c /home/dev/wolf-game/src/Inventory.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/Wolf_Survival_game/Wolf-Survival-Game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/WolfSurvival.dir/src/Inventory.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/src/Inventory.cpp.o -MF CMakeFiles/WolfSurvival.dir/src/Inventory.cpp.o.d -o CMakeFiles/WolfSurvival.dir/src/Inventory.cpp.o -c /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/Inventory.cpp
 
 CMakeFiles/WolfSurvival.dir/src/Inventory.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/WolfSurvival.dir/src/Inventory.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/wolf-game/src/Inventory.cpp > CMakeFiles/WolfSurvival.dir/src/Inventory.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/Inventory.cpp > CMakeFiles/WolfSurvival.dir/src/Inventory.cpp.i
 
 CMakeFiles/WolfSurvival.dir/src/Inventory.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/WolfSurvival.dir/src/Inventory.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/wolf-game/src/Inventory.cpp -o CMakeFiles/WolfSurvival.dir/src/Inventory.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/Inventory.cpp -o CMakeFiles/WolfSurvival.dir/src/Inventory.cpp.s
 
 CMakeFiles/WolfSurvival.dir/src/Pack.cpp.o: CMakeFiles/WolfSurvival.dir/flags.make
-CMakeFiles/WolfSurvival.dir/src/Pack.cpp.o: /home/dev/wolf-game/src/Pack.cpp
+CMakeFiles/WolfSurvival.dir/src/Pack.cpp.o: /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/Pack.cpp
 CMakeFiles/WolfSurvival.dir/src/Pack.cpp.o: CMakeFiles/WolfSurvival.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/wolf-game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/WolfSurvival.dir/src/Pack.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/src/Pack.cpp.o -MF CMakeFiles/WolfSurvival.dir/src/Pack.cpp.o.d -o CMakeFiles/WolfSurvival.dir/src/Pack.cpp.o -c /home/dev/wolf-game/src/Pack.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/Wolf_Survival_game/Wolf-Survival-Game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/WolfSurvival.dir/src/Pack.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/src/Pack.cpp.o -MF CMakeFiles/WolfSurvival.dir/src/Pack.cpp.o.d -o CMakeFiles/WolfSurvival.dir/src/Pack.cpp.o -c /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/Pack.cpp
 
 CMakeFiles/WolfSurvival.dir/src/Pack.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/WolfSurvival.dir/src/Pack.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/wolf-game/src/Pack.cpp > CMakeFiles/WolfSurvival.dir/src/Pack.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/Pack.cpp > CMakeFiles/WolfSurvival.dir/src/Pack.cpp.i
 
 CMakeFiles/WolfSurvival.dir/src/Pack.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/WolfSurvival.dir/src/Pack.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/wolf-game/src/Pack.cpp -o CMakeFiles/WolfSurvival.dir/src/Pack.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/Pack.cpp -o CMakeFiles/WolfSurvival.dir/src/Pack.cpp.s
 
 CMakeFiles/WolfSurvival.dir/src/ActionQueue.cpp.o: CMakeFiles/WolfSurvival.dir/flags.make
-CMakeFiles/WolfSurvival.dir/src/ActionQueue.cpp.o: /home/dev/wolf-game/src/ActionQueue.cpp
+CMakeFiles/WolfSurvival.dir/src/ActionQueue.cpp.o: /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/ActionQueue.cpp
 CMakeFiles/WolfSurvival.dir/src/ActionQueue.cpp.o: CMakeFiles/WolfSurvival.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/wolf-game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/WolfSurvival.dir/src/ActionQueue.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/src/ActionQueue.cpp.o -MF CMakeFiles/WolfSurvival.dir/src/ActionQueue.cpp.o.d -o CMakeFiles/WolfSurvival.dir/src/ActionQueue.cpp.o -c /home/dev/wolf-game/src/ActionQueue.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/Wolf_Survival_game/Wolf-Survival-Game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/WolfSurvival.dir/src/ActionQueue.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/src/ActionQueue.cpp.o -MF CMakeFiles/WolfSurvival.dir/src/ActionQueue.cpp.o.d -o CMakeFiles/WolfSurvival.dir/src/ActionQueue.cpp.o -c /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/ActionQueue.cpp
 
 CMakeFiles/WolfSurvival.dir/src/ActionQueue.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/WolfSurvival.dir/src/ActionQueue.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/wolf-game/src/ActionQueue.cpp > CMakeFiles/WolfSurvival.dir/src/ActionQueue.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/ActionQueue.cpp > CMakeFiles/WolfSurvival.dir/src/ActionQueue.cpp.i
 
 CMakeFiles/WolfSurvival.dir/src/ActionQueue.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/WolfSurvival.dir/src/ActionQueue.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/wolf-game/src/ActionQueue.cpp -o CMakeFiles/WolfSurvival.dir/src/ActionQueue.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/ActionQueue.cpp -o CMakeFiles/WolfSurvival.dir/src/ActionQueue.cpp.s
 
 CMakeFiles/WolfSurvival.dir/src/SaveSystem.cpp.o: CMakeFiles/WolfSurvival.dir/flags.make
-CMakeFiles/WolfSurvival.dir/src/SaveSystem.cpp.o: /home/dev/wolf-game/src/SaveSystem.cpp
+CMakeFiles/WolfSurvival.dir/src/SaveSystem.cpp.o: /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/SaveSystem.cpp
 CMakeFiles/WolfSurvival.dir/src/SaveSystem.cpp.o: CMakeFiles/WolfSurvival.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/wolf-game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/WolfSurvival.dir/src/SaveSystem.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/src/SaveSystem.cpp.o -MF CMakeFiles/WolfSurvival.dir/src/SaveSystem.cpp.o.d -o CMakeFiles/WolfSurvival.dir/src/SaveSystem.cpp.o -c /home/dev/wolf-game/src/SaveSystem.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/Wolf_Survival_game/Wolf-Survival-Game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/WolfSurvival.dir/src/SaveSystem.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/src/SaveSystem.cpp.o -MF CMakeFiles/WolfSurvival.dir/src/SaveSystem.cpp.o.d -o CMakeFiles/WolfSurvival.dir/src/SaveSystem.cpp.o -c /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/SaveSystem.cpp
 
 CMakeFiles/WolfSurvival.dir/src/SaveSystem.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/WolfSurvival.dir/src/SaveSystem.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/wolf-game/src/SaveSystem.cpp > CMakeFiles/WolfSurvival.dir/src/SaveSystem.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/SaveSystem.cpp > CMakeFiles/WolfSurvival.dir/src/SaveSystem.cpp.i
 
 CMakeFiles/WolfSurvival.dir/src/SaveSystem.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/WolfSurvival.dir/src/SaveSystem.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/wolf-game/src/SaveSystem.cpp -o CMakeFiles/WolfSurvival.dir/src/SaveSystem.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/SaveSystem.cpp -o CMakeFiles/WolfSurvival.dir/src/SaveSystem.cpp.s
 
 CMakeFiles/WolfSurvival.dir/src/ASCIIArt.cpp.o: CMakeFiles/WolfSurvival.dir/flags.make
-CMakeFiles/WolfSurvival.dir/src/ASCIIArt.cpp.o: /home/dev/wolf-game/src/ASCIIArt.cpp
+CMakeFiles/WolfSurvival.dir/src/ASCIIArt.cpp.o: /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/ASCIIArt.cpp
 CMakeFiles/WolfSurvival.dir/src/ASCIIArt.cpp.o: CMakeFiles/WolfSurvival.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/wolf-game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/WolfSurvival.dir/src/ASCIIArt.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/src/ASCIIArt.cpp.o -MF CMakeFiles/WolfSurvival.dir/src/ASCIIArt.cpp.o.d -o CMakeFiles/WolfSurvival.dir/src/ASCIIArt.cpp.o -c /home/dev/wolf-game/src/ASCIIArt.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/Wolf_Survival_game/Wolf-Survival-Game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/WolfSurvival.dir/src/ASCIIArt.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/src/ASCIIArt.cpp.o -MF CMakeFiles/WolfSurvival.dir/src/ASCIIArt.cpp.o.d -o CMakeFiles/WolfSurvival.dir/src/ASCIIArt.cpp.o -c /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/ASCIIArt.cpp
 
 CMakeFiles/WolfSurvival.dir/src/ASCIIArt.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/WolfSurvival.dir/src/ASCIIArt.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/wolf-game/src/ASCIIArt.cpp > CMakeFiles/WolfSurvival.dir/src/ASCIIArt.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/ASCIIArt.cpp > CMakeFiles/WolfSurvival.dir/src/ASCIIArt.cpp.i
 
 CMakeFiles/WolfSurvival.dir/src/ASCIIArt.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/WolfSurvival.dir/src/ASCIIArt.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/wolf-game/src/ASCIIArt.cpp -o CMakeFiles/WolfSurvival.dir/src/ASCIIArt.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/ASCIIArt.cpp -o CMakeFiles/WolfSurvival.dir/src/ASCIIArt.cpp.s
 
 CMakeFiles/WolfSurvival.dir/src/AchievementSystem.cpp.o: CMakeFiles/WolfSurvival.dir/flags.make
-CMakeFiles/WolfSurvival.dir/src/AchievementSystem.cpp.o: /home/dev/wolf-game/src/AchievementSystem.cpp
+CMakeFiles/WolfSurvival.dir/src/AchievementSystem.cpp.o: /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/AchievementSystem.cpp
 CMakeFiles/WolfSurvival.dir/src/AchievementSystem.cpp.o: CMakeFiles/WolfSurvival.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/wolf-game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/WolfSurvival.dir/src/AchievementSystem.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/src/AchievementSystem.cpp.o -MF CMakeFiles/WolfSurvival.dir/src/AchievementSystem.cpp.o.d -o CMakeFiles/WolfSurvival.dir/src/AchievementSystem.cpp.o -c /home/dev/wolf-game/src/AchievementSystem.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/Wolf_Survival_game/Wolf-Survival-Game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/WolfSurvival.dir/src/AchievementSystem.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/src/AchievementSystem.cpp.o -MF CMakeFiles/WolfSurvival.dir/src/AchievementSystem.cpp.o.d -o CMakeFiles/WolfSurvival.dir/src/AchievementSystem.cpp.o -c /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/AchievementSystem.cpp
 
 CMakeFiles/WolfSurvival.dir/src/AchievementSystem.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/WolfSurvival.dir/src/AchievementSystem.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/wolf-game/src/AchievementSystem.cpp > CMakeFiles/WolfSurvival.dir/src/AchievementSystem.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/AchievementSystem.cpp > CMakeFiles/WolfSurvival.dir/src/AchievementSystem.cpp.i
 
 CMakeFiles/WolfSurvival.dir/src/AchievementSystem.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/WolfSurvival.dir/src/AchievementSystem.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/wolf-game/src/AchievementSystem.cpp -o CMakeFiles/WolfSurvival.dir/src/AchievementSystem.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/AchievementSystem.cpp -o CMakeFiles/WolfSurvival.dir/src/AchievementSystem.cpp.s
 
 CMakeFiles/WolfSurvival.dir/src/SoundSystem.cpp.o: CMakeFiles/WolfSurvival.dir/flags.make
-CMakeFiles/WolfSurvival.dir/src/SoundSystem.cpp.o: /home/dev/wolf-game/src/SoundSystem.cpp
+CMakeFiles/WolfSurvival.dir/src/SoundSystem.cpp.o: /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/SoundSystem.cpp
 CMakeFiles/WolfSurvival.dir/src/SoundSystem.cpp.o: CMakeFiles/WolfSurvival.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/wolf-game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/WolfSurvival.dir/src/SoundSystem.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/src/SoundSystem.cpp.o -MF CMakeFiles/WolfSurvival.dir/src/SoundSystem.cpp.o.d -o CMakeFiles/WolfSurvival.dir/src/SoundSystem.cpp.o -c /home/dev/wolf-game/src/SoundSystem.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/Wolf_Survival_game/Wolf-Survival-Game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/WolfSurvival.dir/src/SoundSystem.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/src/SoundSystem.cpp.o -MF CMakeFiles/WolfSurvival.dir/src/SoundSystem.cpp.o.d -o CMakeFiles/WolfSurvival.dir/src/SoundSystem.cpp.o -c /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/SoundSystem.cpp
 
 CMakeFiles/WolfSurvival.dir/src/SoundSystem.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/WolfSurvival.dir/src/SoundSystem.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/wolf-game/src/SoundSystem.cpp > CMakeFiles/WolfSurvival.dir/src/SoundSystem.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/SoundSystem.cpp > CMakeFiles/WolfSurvival.dir/src/SoundSystem.cpp.i
 
 CMakeFiles/WolfSurvival.dir/src/SoundSystem.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/WolfSurvival.dir/src/SoundSystem.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/wolf-game/src/SoundSystem.cpp -o CMakeFiles/WolfSurvival.dir/src/SoundSystem.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/SoundSystem.cpp -o CMakeFiles/WolfSurvival.dir/src/SoundSystem.cpp.s
 
 CMakeFiles/WolfSurvival.dir/libs/imgui/imgui.cpp.o: CMakeFiles/WolfSurvival.dir/flags.make
-CMakeFiles/WolfSurvival.dir/libs/imgui/imgui.cpp.o: /home/dev/wolf-game/libs/imgui/imgui.cpp
+CMakeFiles/WolfSurvival.dir/libs/imgui/imgui.cpp.o: /home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/imgui.cpp
 CMakeFiles/WolfSurvival.dir/libs/imgui/imgui.cpp.o: CMakeFiles/WolfSurvival.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/wolf-game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/WolfSurvival.dir/libs/imgui/imgui.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/libs/imgui/imgui.cpp.o -MF CMakeFiles/WolfSurvival.dir/libs/imgui/imgui.cpp.o.d -o CMakeFiles/WolfSurvival.dir/libs/imgui/imgui.cpp.o -c /home/dev/wolf-game/libs/imgui/imgui.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/Wolf_Survival_game/Wolf-Survival-Game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/WolfSurvival.dir/libs/imgui/imgui.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/libs/imgui/imgui.cpp.o -MF CMakeFiles/WolfSurvival.dir/libs/imgui/imgui.cpp.o.d -o CMakeFiles/WolfSurvival.dir/libs/imgui/imgui.cpp.o -c /home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/imgui.cpp
 
 CMakeFiles/WolfSurvival.dir/libs/imgui/imgui.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/WolfSurvival.dir/libs/imgui/imgui.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/wolf-game/libs/imgui/imgui.cpp > CMakeFiles/WolfSurvival.dir/libs/imgui/imgui.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/imgui.cpp > CMakeFiles/WolfSurvival.dir/libs/imgui/imgui.cpp.i
 
 CMakeFiles/WolfSurvival.dir/libs/imgui/imgui.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/WolfSurvival.dir/libs/imgui/imgui.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/wolf-game/libs/imgui/imgui.cpp -o CMakeFiles/WolfSurvival.dir/libs/imgui/imgui.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/imgui.cpp -o CMakeFiles/WolfSurvival.dir/libs/imgui/imgui.cpp.s
 
 CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_draw.cpp.o: CMakeFiles/WolfSurvival.dir/flags.make
-CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_draw.cpp.o: /home/dev/wolf-game/libs/imgui/imgui_draw.cpp
+CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_draw.cpp.o: /home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/imgui_draw.cpp
 CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_draw.cpp.o: CMakeFiles/WolfSurvival.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/wolf-game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_draw.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_draw.cpp.o -MF CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_draw.cpp.o.d -o CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_draw.cpp.o -c /home/dev/wolf-game/libs/imgui/imgui_draw.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/Wolf_Survival_game/Wolf-Survival-Game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_draw.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_draw.cpp.o -MF CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_draw.cpp.o.d -o CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_draw.cpp.o -c /home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/imgui_draw.cpp
 
 CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_draw.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_draw.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/wolf-game/libs/imgui/imgui_draw.cpp > CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_draw.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/imgui_draw.cpp > CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_draw.cpp.i
 
 CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_draw.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_draw.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/wolf-game/libs/imgui/imgui_draw.cpp -o CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_draw.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/imgui_draw.cpp -o CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_draw.cpp.s
 
 CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_tables.cpp.o: CMakeFiles/WolfSurvival.dir/flags.make
-CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_tables.cpp.o: /home/dev/wolf-game/libs/imgui/imgui_tables.cpp
+CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_tables.cpp.o: /home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/imgui_tables.cpp
 CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_tables.cpp.o: CMakeFiles/WolfSurvival.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/wolf-game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_tables.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_tables.cpp.o -MF CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_tables.cpp.o.d -o CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_tables.cpp.o -c /home/dev/wolf-game/libs/imgui/imgui_tables.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/Wolf_Survival_game/Wolf-Survival-Game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_tables.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_tables.cpp.o -MF CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_tables.cpp.o.d -o CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_tables.cpp.o -c /home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/imgui_tables.cpp
 
 CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_tables.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_tables.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/wolf-game/libs/imgui/imgui_tables.cpp > CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_tables.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/imgui_tables.cpp > CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_tables.cpp.i
 
 CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_tables.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_tables.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/wolf-game/libs/imgui/imgui_tables.cpp -o CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_tables.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/imgui_tables.cpp -o CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_tables.cpp.s
 
 CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_widgets.cpp.o: CMakeFiles/WolfSurvival.dir/flags.make
-CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_widgets.cpp.o: /home/dev/wolf-game/libs/imgui/imgui_widgets.cpp
+CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_widgets.cpp.o: /home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/imgui_widgets.cpp
 CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_widgets.cpp.o: CMakeFiles/WolfSurvival.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/wolf-game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_widgets.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_widgets.cpp.o -MF CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_widgets.cpp.o.d -o CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_widgets.cpp.o -c /home/dev/wolf-game/libs/imgui/imgui_widgets.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/Wolf_Survival_game/Wolf-Survival-Game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_widgets.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_widgets.cpp.o -MF CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_widgets.cpp.o.d -o CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_widgets.cpp.o -c /home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/imgui_widgets.cpp
 
 CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_widgets.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_widgets.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/wolf-game/libs/imgui/imgui_widgets.cpp > CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_widgets.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/imgui_widgets.cpp > CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_widgets.cpp.i
 
 CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_widgets.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_widgets.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/wolf-game/libs/imgui/imgui_widgets.cpp -o CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_widgets.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/imgui_widgets.cpp -o CMakeFiles/WolfSurvival.dir/libs/imgui/imgui_widgets.cpp.s
 
 CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdl2.cpp.o: CMakeFiles/WolfSurvival.dir/flags.make
-CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdl2.cpp.o: /home/dev/wolf-game/libs/imgui/backends/imgui_impl_sdl2.cpp
+CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdl2.cpp.o: /home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/backends/imgui_impl_sdl2.cpp
 CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdl2.cpp.o: CMakeFiles/WolfSurvival.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/wolf-game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdl2.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdl2.cpp.o -MF CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdl2.cpp.o.d -o CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdl2.cpp.o -c /home/dev/wolf-game/libs/imgui/backends/imgui_impl_sdl2.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/Wolf_Survival_game/Wolf-Survival-Game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdl2.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdl2.cpp.o -MF CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdl2.cpp.o.d -o CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdl2.cpp.o -c /home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/backends/imgui_impl_sdl2.cpp
 
 CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdl2.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdl2.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/wolf-game/libs/imgui/backends/imgui_impl_sdl2.cpp > CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdl2.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/backends/imgui_impl_sdl2.cpp > CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdl2.cpp.i
 
 CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdl2.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdl2.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/wolf-game/libs/imgui/backends/imgui_impl_sdl2.cpp -o CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdl2.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/backends/imgui_impl_sdl2.cpp -o CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdl2.cpp.s
 
 CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdlrenderer2.cpp.o: CMakeFiles/WolfSurvival.dir/flags.make
-CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdlrenderer2.cpp.o: /home/dev/wolf-game/libs/imgui/backends/imgui_impl_sdlrenderer2.cpp
+CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdlrenderer2.cpp.o: /home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/backends/imgui_impl_sdlrenderer2.cpp
 CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdlrenderer2.cpp.o: CMakeFiles/WolfSurvival.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/wolf-game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdlrenderer2.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdlrenderer2.cpp.o -MF CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdlrenderer2.cpp.o.d -o CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdlrenderer2.cpp.o -c /home/dev/wolf-game/libs/imgui/backends/imgui_impl_sdlrenderer2.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/dev/Wolf_Survival_game/Wolf-Survival-Game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdlrenderer2.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdlrenderer2.cpp.o -MF CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdlrenderer2.cpp.o.d -o CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdlrenderer2.cpp.o -c /home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/backends/imgui_impl_sdlrenderer2.cpp
 
 CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdlrenderer2.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdlrenderer2.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/wolf-game/libs/imgui/backends/imgui_impl_sdlrenderer2.cpp > CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdlrenderer2.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/backends/imgui_impl_sdlrenderer2.cpp > CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdlrenderer2.cpp.i
 
 CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdlrenderer2.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdlrenderer2.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/wolf-game/libs/imgui/backends/imgui_impl_sdlrenderer2.cpp -o CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdlrenderer2.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/backends/imgui_impl_sdlrenderer2.cpp -o CMakeFiles/WolfSurvival.dir/libs/imgui/backends/imgui_impl_sdlrenderer2.cpp.s
 
 # Object files for target WolfSurvival
 WolfSurvival_OBJECTS = \
@@ -354,10 +354,10 @@ WolfSurvival: CMakeFiles/WolfSurvival.dir/build.make
 WolfSurvival: CMakeFiles/WolfSurvival.dir/compiler_depend.ts
 WolfSurvival: /usr/lib/x86_64-linux-gnu/libSDL2.so
 WolfSurvival: CMakeFiles/WolfSurvival.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/dev/wolf-game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Linking CXX executable WolfSurvival"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/dev/Wolf_Survival_game/Wolf-Survival-Game/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Linking CXX executable WolfSurvival"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/WolfSurvival.dir/link.txt --verbose=$(VERBOSE)
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold "Creating saves directory"
-	/usr/bin/cmake -E make_directory /home/dev/wolf-game/build/saves
+	/usr/bin/cmake -E make_directory /home/dev/Wolf_Survival_game/Wolf-Survival-Game/build/saves
 
 # Rule to build all files generated by this target.
 CMakeFiles/WolfSurvival.dir/build: WolfSurvival
@@ -368,6 +368,6 @@ CMakeFiles/WolfSurvival.dir/clean:
 .PHONY : CMakeFiles/WolfSurvival.dir/clean
 
 CMakeFiles/WolfSurvival.dir/depend:
-	cd /home/dev/wolf-game/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/dev/wolf-game /home/dev/wolf-game /home/dev/wolf-game/build /home/dev/wolf-game/build /home/dev/wolf-game/build/CMakeFiles/WolfSurvival.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /home/dev/Wolf_Survival_game/Wolf-Survival-Game/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/dev/Wolf_Survival_game/Wolf-Survival-Game /home/dev/Wolf_Survival_game/Wolf-Survival-Game /home/dev/Wolf_Survival_game/Wolf-Survival-Game/build /home/dev/Wolf_Survival_game/Wolf-Survival-Game/build /home/dev/Wolf_Survival_game/Wolf-Survival-Game/build/CMakeFiles/WolfSurvival.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : CMakeFiles/WolfSurvival.dir/depend
 

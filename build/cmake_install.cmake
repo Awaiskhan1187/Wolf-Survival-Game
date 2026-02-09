@@ -1,4 +1,4 @@
-# Install script for directory: /home/dev/wolf-game
+# Install script for directory: /home/dev/Wolf_Survival_game/Wolf-Survival-Game
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -45,7 +45,7 @@ endif()
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
 if(CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "/home/dev/wolf-game/build/install_local_manifest.txt"
+  file(WRITE "/home/dev/Wolf_Survival_game/Wolf-Survival-Game/build/install_local_manifest.txt"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()
 if(CMAKE_INSTALL_COMPONENT)
@@ -61,6 +61,6 @@ else()
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "/home/dev/wolf-game/build/${CMAKE_INSTALL_MANIFEST}"
+  file(WRITE "/home/dev/Wolf_Survival_game/Wolf-Survival-Game/build/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()

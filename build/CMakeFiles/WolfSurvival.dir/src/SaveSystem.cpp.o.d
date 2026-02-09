@@ -1,6 +1,8 @@
 CMakeFiles/WolfSurvival.dir/src/SaveSystem.cpp.o: \
- /home/dev/wolf-game/src/SaveSystem.cpp /usr/include/stdc-predef.h \
- /home/dev/wolf-game/src/SaveSystem.h /home/dev/wolf-game/src/Types.h \
+ /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/SaveSystem.cpp \
+ /usr/include/stdc-predef.h \
+ /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/SaveSystem.h \
+ /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/Types.h \
  /usr/include/c++/15/string /usr/include/c++/15/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/15/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/15/bits/os_defines.h \
@@ -120,7 +122,8 @@ CMakeFiles/WolfSurvival.dir/src/SaveSystem.cpp.o: \
  /usr/include/c++/15/vector /usr/include/c++/15/bits/stl_uninitialized.h \
  /usr/include/c++/15/bits/stl_vector.h \
  /usr/include/c++/15/bits/stl_bvector.h \
- /usr/include/c++/15/bits/vector.tcc /home/dev/wolf-game/src/Inventory.h \
+ /usr/include/c++/15/bits/vector.tcc \
+ /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/Inventory.h \
  /usr/include/c++/15/iostream /usr/include/c++/15/ostream \
  /usr/include/c++/15/bits/ostream.h /usr/include/c++/15/ios \
  /usr/include/c++/15/exception /usr/include/c++/15/bits/exception_ptr.h \
@@ -165,7 +168,8 @@ CMakeFiles/WolfSurvival.dir/src/SaveSystem.cpp.o: \
  /usr/include/c++/15/bits/locale_facets.tcc \
  /usr/include/c++/15/bits/basic_ios.tcc \
  /usr/include/c++/15/bits/ostream.tcc /usr/include/c++/15/istream \
- /usr/include/c++/15/bits/istream.tcc /home/dev/wolf-game/src/Pack.h \
+ /usr/include/c++/15/bits/istream.tcc \
+ /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/Pack.h \
  /usr/include/c++/15/fstream /usr/include/c++/15/bits/codecvt.h \
  /usr/include/x86_64-linux-gnu/c++/15/bits/basic_file.h \
  /usr/include/x86_64-linux-gnu/c++/15/bits/c++io.h \

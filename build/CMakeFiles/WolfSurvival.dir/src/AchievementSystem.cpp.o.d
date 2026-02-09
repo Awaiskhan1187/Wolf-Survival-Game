@@ -1,7 +1,8 @@
 CMakeFiles/WolfSurvival.dir/src/AchievementSystem.cpp.o: \
- /home/dev/wolf-game/src/AchievementSystem.cpp /usr/include/stdc-predef.h \
- /home/dev/wolf-game/src/AchievementSystem.h /usr/include/c++/15/string \
- /usr/include/c++/15/bits/requires_hosted.h \
+ /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/AchievementSystem.cpp \
+ /usr/include/stdc-predef.h \
+ /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/AchievementSystem.h \
+ /usr/include/c++/15/string /usr/include/c++/15/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/15/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/15/bits/os_defines.h \
  /usr/include/features.h /usr/include/features-time64.h \

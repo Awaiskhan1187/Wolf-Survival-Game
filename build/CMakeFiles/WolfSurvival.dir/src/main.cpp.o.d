@@ -1,8 +1,10 @@
 CMakeFiles/WolfSurvival.dir/src/main.cpp.o: \
- /home/dev/wolf-game/src/main.cpp /usr/include/stdc-predef.h \
- /home/dev/wolf-game/src/Game.h /home/dev/wolf-game/src/DecisionTree.h \
- /home/dev/wolf-game/src/Types.h /usr/include/c++/15/string \
- /usr/include/c++/15/bits/requires_hosted.h \
+ /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/main.cpp \
+ /usr/include/stdc-predef.h \
+ /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/Game.h \
+ /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/DecisionTree.h \
+ /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/Types.h \
+ /usr/include/c++/15/string /usr/include/c++/15/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/15/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/15/bits/os_defines.h \
  /usr/include/features.h /usr/include/features-time64.h \
@@ -163,11 +165,11 @@ CMakeFiles/WolfSurvival.dir/src/main.cpp.o: \
  /usr/include/c++/15/backward/auto_ptr.h \
  /usr/include/c++/15/pstl/glue_memory_defs.h \
  /usr/include/c++/15/pstl/execution_defs.h \
- /home/dev/wolf-game/src/EventSystem.h /usr/include/c++/15/queue \
- /usr/include/c++/15/deque /usr/include/c++/15/bits/stl_deque.h \
- /usr/include/c++/15/bits/deque.tcc /usr/include/c++/15/bits/stl_heap.h \
- /usr/include/c++/15/bits/stl_queue.h /usr/include/c++/15/functional \
- /usr/include/c++/15/bits/std_function.h \
+ /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/EventSystem.h \
+ /usr/include/c++/15/queue /usr/include/c++/15/deque \
+ /usr/include/c++/15/bits/stl_deque.h /usr/include/c++/15/bits/deque.tcc \
+ /usr/include/c++/15/bits/stl_heap.h /usr/include/c++/15/bits/stl_queue.h \
+ /usr/include/c++/15/functional /usr/include/c++/15/bits/std_function.h \
  /usr/include/c++/15/unordered_map \
  /usr/include/c++/15/bits/unordered_map.h \
  /usr/include/c++/15/bits/hashtable.h \
@@ -209,9 +211,10 @@ CMakeFiles/WolfSurvival.dir/src/main.cpp.o: \
  /usr/include/c++/15/bits/random.tcc /usr/include/c++/15/numeric \
  /usr/include/c++/15/bits/stl_numeric.h \
  /usr/include/c++/15/pstl/glue_numeric_defs.h \
- /home/dev/wolf-game/src/Inventory.h /usr/include/c++/15/iostream \
- /usr/include/c++/15/ostream /usr/include/c++/15/bits/ostream.h \
- /usr/include/c++/15/ios /usr/include/c++/15/bits/ios_base.h \
+ /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/Inventory.h \
+ /usr/include/c++/15/iostream /usr/include/c++/15/ostream \
+ /usr/include/c++/15/bits/ostream.h /usr/include/c++/15/ios \
+ /usr/include/c++/15/bits/ios_base.h \
  /usr/include/c++/15/bits/locale_classes.h \
  /usr/include/c++/15/bits/locale_classes.tcc \
  /usr/include/c++/15/system_error \
@@ -227,25 +230,27 @@ CMakeFiles/WolfSurvival.dir/src/main.cpp.o: \
  /usr/include/c++/15/bits/locale_facets.tcc \
  /usr/include/c++/15/bits/basic_ios.tcc \
  /usr/include/c++/15/bits/ostream.tcc /usr/include/c++/15/istream \
- /usr/include/c++/15/bits/istream.tcc /home/dev/wolf-game/src/Pack.h \
- /home/dev/wolf-game/src/ActionQueue.h \
- /home/dev/wolf-game/src/SaveSystem.h /usr/include/c++/15/fstream \
- /usr/include/c++/15/bits/codecvt.h \
+ /usr/include/c++/15/bits/istream.tcc \
+ /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/Pack.h \
+ /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/ActionQueue.h \
+ /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/SaveSystem.h \
+ /usr/include/c++/15/fstream /usr/include/c++/15/bits/codecvt.h \
  /usr/include/x86_64-linux-gnu/c++/15/bits/basic_file.h \
  /usr/include/x86_64-linux-gnu/c++/15/bits/c++io.h \
  /usr/include/c++/15/bits/fstream.tcc /usr/include/c++/15/ctime \
- /home/dev/wolf-game/src/ASCIIArt.h /usr/include/c++/15/map \
- /usr/include/c++/15/bits/stl_tree.h /usr/include/c++/15/bits/stl_map.h \
+ /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/ASCIIArt.h \
+ /usr/include/c++/15/map /usr/include/c++/15/bits/stl_tree.h \
+ /usr/include/c++/15/bits/stl_map.h \
  /usr/include/c++/15/bits/stl_multimap.h \
- /home/dev/wolf-game/src/AchievementSystem.h \
- /home/dev/wolf-game/src/SoundSystem.h /usr/include/c++/15/stack \
- /usr/include/c++/15/bits/stl_stack.h \
- /home/dev/wolf-game/libs/imgui/imgui.h \
- /home/dev/wolf-game/libs/imgui/imconfig.h \
+ /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/AchievementSystem.h \
+ /home/dev/Wolf_Survival_game/Wolf-Survival-Game/src/SoundSystem.h \
+ /usr/include/c++/15/stack /usr/include/c++/15/bits/stl_stack.h \
+ /home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/imgui.h \
+ /home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/imconfig.h \
  /usr/lib/gcc/x86_64-linux-gnu/15/include/float.h /usr/include/string.h \
  /usr/include/strings.h /usr/include/assert.h \
- /home/dev/wolf-game/libs/imgui/backends/imgui_impl_sdl2.h \
- /home/dev/wolf-game/libs/imgui/backends/imgui_impl_sdlrenderer2.h \
+ /home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/backends/imgui_impl_sdl2.h \
+ /home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/backends/imgui_impl_sdlrenderer2.h \
  /usr/include/SDL2/SDL.h /usr/include/SDL2/SDL_main.h \
  /usr/include/SDL2/SDL_stdinc.h /usr/include/SDL2/SDL_config.h \
  /usr/include/x86_64-linux-gnu/SDL2/_real_SDL_config.h \

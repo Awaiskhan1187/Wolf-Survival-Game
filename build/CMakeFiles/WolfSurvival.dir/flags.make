@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/home/dev/wolf-game/src -I/home/dev/wolf-game/libs/imgui -I/home/dev/wolf-game/libs/imgui/backends -isystem /usr/include/SDL2
+CXX_INCLUDES = -I/home/dev/Wolf_Survival_game/Wolf-Survival-Game/src -I/home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui -I/home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/backends -isystem /usr/include/SDL2
 
 CXX_FLAGS = -std=gnu++17
 
