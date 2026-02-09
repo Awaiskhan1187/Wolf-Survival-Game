@@ -1,8 +1,8 @@
 // src/main.cpp
 #include "Game.h"
-#include "/home/dev/wolf-game/libs/imgui/imgui.h"
-#include "/home/dev/wolf-game/libs/imgui/backends/imgui_impl_sdl2.h"
-#include "/home/dev/wolf-game/libs/imgui/backends/imgui_impl_sdlrenderer2.h"
+#include "/home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/imgui.h"
+#include "/home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/backends/imgui_impl_sdl2.h"
+#include "/home/dev/Wolf_Survival_game/Wolf-Survival-Game/libs/imgui/backends/imgui_impl_sdlrenderer2.h"
 #include <SDL.h>
 #include <iostream>
 
